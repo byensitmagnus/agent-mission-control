@@ -2,7 +2,10 @@
 
 This index records dated runs, not live release status. For the current tag,
 see [Releases](https://github.com/byensitmagnus/agent-mission-control/releases).
-Latest runs: [Haiku smoke runs](haiku-smoke-2026-09-25.md), labelled smoke, not proof.
+November 2026: [paired coding replays on Luna and Haiku](paired-2026-11/README.md).
+The report includes the ordinary-agent controls, archived submissions and an offline scorer.
+
+September 2026: [Haiku smoke runs](haiku-smoke-2026-09-25.md).
 The [nine Codex runs](candidate.9/README.md) are a **closed postmortem**. Behavior, price and speed remain **NOT VERIFIED**.
 Do not add cases or rerun them as product proof. AMC does
 not run an owned behavioral research program; design cites host docs, published

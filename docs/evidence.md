@@ -4,6 +4,12 @@ AMC aims to make useful work easier to finish and verify. The records below show
 what has actually been checked. They do not establish that AMC generally beats
 another orchestration tool or an assistant working directly.
 
+## Paired coding replays
+
+The [November comparison](../evals/paired-2026-11/README.md) runs the same
+three repairs with and without AMC on each of two models. The protocol was
+frozen before the runs. Each final submission can be scored locally.
+
 ## Choose a version deliberately
 
 | Version | Available as | What this means |
