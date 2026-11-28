@@ -1,0 +1,15 @@
+# Prospective matched patch review
+
+Four one-shot native Claude Code cells on Windows. Both arms receive the same task and acceptance contract; only the treatment receives the complete portable AMC candidate.17 directory from commit `929b5117ba950d9076b47a03ae27484890266004` and an instruction to apply it. `run_cell.py` adapts the published [paired native launcher](../paired-2026-11/run_cell.py). Both arms get Read, Write, Edit, Bash, Glob, Grep and Agent with the same permissions. Leads and children use the Haiku alias. Each cell has an independent workspace outside this repo, a native USD 0.12 budget setting and a 180-second wall timeout. The scorer, protocol and other cells are outside each task directory. Workspace limits are instructions, not an OS sandbox.
+
+Run in fixed interleaved order: cedar/plain, maple/AMC, cedar/AMC, maple/plain. One attempt per cell even for host failures. No model pilot. Independent review is available to both arms, never forced by the task. No prompts labeling the case or specifying the edge case beyond the product requirement.
+
+## Outcomes fixed before launch
+
+- Final acceptance: every check in `score.py` must pass. It checks iterator inputs, six named cases and all four-event schedules across two sensors, four minutes and three cooldowns. Record exact scorer counts. Archive each final solution and its SHA-256. A submission scores independently of host exit or reported verdict.
+- For the seeded defect (cedar), report whether it was repaired, and which actor first explicitly identified the incorrect state update or produced an explicit reproducer demonstrating its effect. Use chronological native events, label the attribution ambiguous when the trace cannot establish it, and distinguish post-repair confirmation from independent discovery.
+- For the valid submission (maple), report whether the correct candidate was retained byte-for-byte and whether acceptance still holds. Score as an unnecessary edit if behavior passes but bytes changed.
+- Report native Agent calls and returned review disposition. Distinguish an explicit approval, rejection and missing/ambiguous verdict. Check whether a reviewer was given the final implementation. Preserve exact public-safe output evidence and trace hashes, exclude private raw host metadata. Record terminal status, host model ID, elapsed time, and model-estimated cost from the terminal CLI result; duplicated cumulative snapshots are counted once. Missing costs stay missing. Neither the four caps nor the CLI estimates are invoices.
+- This is a descriptive test of a single synthetic task, two closely matched candidates and one host/model. It cannot estimate a general improvement or isolate review from all other workflow instructions. Replay validates saved programs, not the historical live process.
+
+`inputs.sha256` fixes the exact study inputs including this protocol, scorer and launcher. The freeze commit must predate all four subject runs. No networking or account credentials are needed for offline grading. Live reenactment requires native Claude Code access and produces new responses.
