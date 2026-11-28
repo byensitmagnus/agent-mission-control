@@ -20,11 +20,38 @@ def _err(errors: list[str], message: str) -> None:
     errors.append(message)
 
 
+def approved_final_review(mission: dict[str, Any]) -> bool:
+    """Check the reported approval and its coverage; this cannot authenticate a reviewer."""
+    review = mission.get("final_review")
+    criteria = mission.get("criteria")
+    if not isinstance(review, dict) or not isinstance(criteria, list) or not criteria:
+        return False
+    if not all(isinstance(criterion, str) and criterion.strip() for criterion in criteria):
+        return False
+    results = review.get("criteria")
+    return (
+        review.get("independent") is True
+        and review.get("decision") == "APPROVE"
+        and review.get("artifact") == mission.get("artifact")
+        and isinstance(results, dict)
+        and len(results) == len(criteria)
+        and results.keys() == set(criteria)
+        and all(
+            isinstance(result, dict)
+            and result.get("status") == "PASS"
+            and isinstance(result.get("evidence"), str)
+            and result["evidence"].strip()
+            for result in results.values()
+        )
+    )
+
+
 def check(plan: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     jobs = list(plan.get("jobs") or [])
-    if plan.get("simple_sequential") and jobs:
-        _err(errors, "simple sequential work must not delegate")
+    implementation_jobs = [job for job in jobs if job.get("capability") != "material-reviewer"]
+    if plan.get("simple_sequential") and implementation_jobs:
+        _err(errors, "simple sequential work must not delegate implementation")
 
     scopes: dict[str, str] = {}
     ids = {job["id"] for job in jobs}
@@ -88,8 +115,8 @@ def check(plan: dict[str, Any]) -> list[str]:
     review_budget = plan.get("review_budget")
     if review_budget is not None and len(reviewers) > review_budget:
         _err(errors, "reviewer budget exceeded")
-    if plan.get("trivial") and reviewers:
-        _err(errors, "trivial work must not spawn a reviewer")
+    if any(job.get("write_scope") for job in reviewers):
+        _err(errors, "independent review requires read-only scope")
     if plan.get("complex_slice"):
         independent_proof = any(
             job.get("capability") in {"material-reviewer", "narrow-verifier"}
@@ -129,9 +156,12 @@ def check(plan: dict[str, Any]) -> list[str]:
     mission = plan.get("mission") or {}
     overall = str(mission.get("overall") or "").upper()
     if overall == "PASS":
-        artifact = str(mission.get("artifact") or "").strip()
+        identity = mission.get("artifact")
+        artifact = identity.strip() if isinstance(identity, str) else ""
         if not artifact or artifact.casefold() in {"none", "not verified", "n/a", "unknown", "-"}:
             _err(errors, "overall PASS requires a current artifact identity")
+        if not approved_final_review(mission):
+            _err(errors, "overall PASS requires independent approval of every criterion on the current artifact")
         stale = mission.get("stale_pass_artifact")
         if stale and artifact and str(stale) != artifact:
             _err(errors, "stale mission PASS cannot accept a new artifact")
@@ -141,7 +171,7 @@ def check(plan: dict[str, Any]) -> list[str]:
         for job in required:
             lifecycle = str(job.get("lifecycle") or "").lower()
             verdict = str(job.get("verdict") or "").upper()
-            if lifecycle in {"queued", "running", "complete"} or verdict in {"FAIL", "BLOCKED", "NOT VERIFIED", ""}:
+            if lifecycle != "completed" or verdict != "PASS":
                 _err(errors, "overall PASS rejected: required job unfinished or negative")
         if plan.get("release_delivery"):
             shipped = str(plan.get("shipped_artifact") or "").strip()
@@ -161,6 +191,21 @@ def check(plan: dict[str, Any]) -> list[str]:
     if ordinary and any(marker in blob for marker in SLEEP_MARKERS):
         _err(errors, "normal completion must not invoke Sleep or harvest")
     return errors
+
+
+def reviewed_mission(artifact: str) -> dict[str, Any]:
+    return {
+        "overall": "PASS",
+        "artifact": artifact,
+        "criteria": ["output"],
+        "required_jobs": [{"lifecycle": "completed", "verdict": "PASS"}],
+        "final_review": {
+            "independent": True,
+            "decision": "APPROVE",
+            "artifact": artifact,
+            "criteria": {"output": {"status": "PASS", "evidence": "report-check output: expected row"}},
+        },
+    }
 
 
 CASES = [
@@ -473,11 +518,24 @@ CASES = [
         "expect": ["worker budget exceeded"],
     },
     {
-        "id": "13-trivial-reviewer-fail",
+        "id": "13-hard-budget-still-applies-to-final-review",
         "trivial": True,
         "review_budget": 0,
         "jobs": [{"id": "review", "capability": "material-reviewer"}],
-        "expect": ["trivial work must not spawn a reviewer", "reviewer budget exceeded"],
+        "expect": ["reviewer budget exceeded"],
+    },
+    {
+        "id": "13-direct-implementation-with-final-review",
+        "simple_sequential": True,
+        "trivial": True,
+        "jobs": [{"id": "review", "capability": "material-reviewer"}],
+        "mission": reviewed_mission("report-v2"),
+        "expect": [],
+    },
+    {
+        "id": "13-reviewer-with-write-scope-fail",
+        "jobs": [{"id": "review", "capability": "material-reviewer", "write_scope": "report.py"}],
+        "expect": ["independent review requires read-only scope"],
     },
     {
         "id": "13-compact-artifact-within-budget",
@@ -587,19 +645,47 @@ CASES = [
         "release_delivery": True,
         "checked_artifact": "FPSBooster.ps1",
         "shipped_artifact": "FPSBooster.ps1",
-        "mission": {
-            "overall": "PASS",
-            "artifact": "FPSBooster.ps1",
-            "required_jobs": [{"lifecycle": "completed", "verdict": "PASS"}],
-        },
+        "mission": reviewed_mission("FPSBooster.ps1"),
         "expect": [],
+    },
+    {
+        "id": "16-unrecognized-job-lifecycle-fail",
+        "mission": {**reviewed_mission("report-v2"), "required_jobs": [{"lifecycle": "skipped", "verdict": "PASS"}]},
+        "expect": ["required job unfinished or negative"],
+    },
+    {
+        "id": "16-unrecognized-job-verdict-fail",
+        "mission": {**reviewed_mission("report-v2"), "required_jobs": [{"lifecycle": "completed", "verdict": "MAYBE"}]},
+        "expect": ["required job unfinished or negative"],
     },
 ]
 
 
+def final_review_controls():
+    mutations = {
+        "missing": {},
+        "self-approval": {"independent": False},
+        "rejected": {"decision": "REJECT"},
+        "older-artifact": {"artifact": "report-v1"},
+        "missing-criterion": {"criteria": {}},
+        "different-criterion": {"criteria": {"unrequested": {"status": "PASS", "evidence": "check"}}},
+        "failed-criterion": {"criteria": {"output": {"status": "FAIL", "evidence": "incorrect row"}}},
+        "unverified": {"criteria": {"output": {"status": "NOT VERIFIED", "evidence": "missing run"}}},
+        "missing-evidence": {"criteria": {"output": {"status": "PASS", "evidence": ""}}},
+    }
+    for name, change in mutations.items():
+        mission = reviewed_mission("report-v2")
+        if name == "missing":
+            del mission["final_review"]
+        else:
+            mission["final_review"].update(change)
+        yield {"id": f"16-final-review-{name}", "mission": mission, "expect": ["overall PASS requires independent approval"]}
+
+
 def self_check() -> dict[str, Any]:
     failures = []
-    for case in CASES:
+    cases = [*CASES, *final_review_controls()]
+    for case in cases:
         expected = list(case["expect"])
         found = check({key: value for key, value in case.items() if key not in {"id", "expect"}})
         missing = [item for item in expected if not any(item in message for message in found)]
@@ -608,7 +694,7 @@ def self_check() -> dict[str, Any]:
             failures.append({"id": case["id"], "missing": missing, "found": found})
     return {
         "status": "PASS" if not failures else "FAIL",
-        "cases": len(CASES),
+        "cases": len(cases),
         "failures": failures,
         "note": "decision-kernel self-check; not agent behavior",
     }

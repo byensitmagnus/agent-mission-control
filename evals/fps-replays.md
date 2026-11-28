@@ -58,7 +58,11 @@ Use the timezone-aware ISO 8601 timestamp of the initial user request or a
 preregistered arm start. Z and equivalent UTC offsets identify the same instant;
 invalid or timezone-free timestamps are refused.
 Expected agent names expose missing records. Missing usage/baselines remain
-unknown, never zero. Complete malformed records fail closed; an unflushed final
+unknown. `observed_totals` is null until at least one session has a measured
+delta. A measured zero is reported as zero. Unnamed children contribute to the
+overall measured sum and appear with a null agent name in the session list.
+Active children without counters keep coverage incomplete even if they made
+no tool calls. Complete malformed records fail closed; an unflushed final
 line is omitted. Output contains counters, model/effort and visible initial
 message character counts/marker flags, not raw conversations.
 

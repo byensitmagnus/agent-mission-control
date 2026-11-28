@@ -11,6 +11,13 @@ research, other public repos and known practitioner guidance.
 launch agents. New kernel cases only falsify local contracts (break-even,
 artifact handoff, budget ceilings). They do not prove AMC is the best workflow.
 
+The current kernel distinguishes direct implementation from the independent
+final review. Its final PASS cases name the current artifact and requested
+criteria. The structured reviewer reply must approve that artifact and supply
+a passing result and evidence for each criterion. This self-check verifies the
+shape and consistency of reported evidence. Actual approval requires the
+reviewer's response and the checked artifact.
+
 [Candidate.7 acceptance-review case](acceptance-review/README.md) records a
 bounded comparison with candidate.6 and supplies a runnable 19-case controller.
 Both repairs passed; only candidate.7 obtained independent acceptance review.
