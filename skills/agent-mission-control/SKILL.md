@@ -66,7 +66,9 @@ edit, give one independent read-only reviewer the criteria, exact candidate
 (text, file or build), relevant sources and raw check results. Use a fresh subagent
 or the independent reviewer named by the user. Reuse prior approval only if it
 covers every criterion on this exact candidate. Leave out the author's verdict.
-The lead arranges review and resolves findings. Workers and reviewers return to the lead.
+Send the approved version. For a constrained text response, review the complete
+user-visible text and keep the review receipt in the session when the requested
+format leaves no room for it. The lead owns review and repair.
 
 > Try to disprove each material claim. Cite file and line for code findings.
 > Check each criterion against the candidate. Use a reproducible check where
