@@ -304,7 +304,7 @@ def check_final_review(section: str, path: Path, overall: str, artifact: str, jo
                    if job["Lifecycle"] == "completed" and job["Writable owned scope"].casefold() != "none"}
         need(reviewer not in authors | {"self", "lead", "root", "unassigned"} and not MISSING_VALUE.fullmatch(reviewer),
              f"{path}: approval requires an independent named reviewer")
-        need(not MISSING_VALUE.fullmatch(fields["Evidence"]), f"{path}: approval requires a review evidence reference")
+        need(not UNVERIFIED_EVIDENCE.match(fields["Evidence"]) and not MISSING_VALUE.fullmatch(fields["Evidence"]), f"{path}: approval requires a review evidence reference")
 
 
 def check_mission(
@@ -312,10 +312,10 @@ def check_mission(
     path: Path,
     instance: bool = False,
     allow_historical_schema: bool = False,
-) -> None:
+) -> str:
     versions = re.findall(r"^schema_version:[ \t]*(.*)$", text, re.M)
     supported = ("1", "2") if allow_historical_schema else ("2",)
-    need(len(versions) == 1 and versions[0].strip() in supported, f"{path}: invalid schema_version")
+    need(len(versions) == 1 and versions[0].strip() in supported, f"{path}: invalid schema_version for this record. Use schema 2 and its Final review section for current work.")
     legacy = versions[0].strip() == "1"
     statuses = re.findall(r"^overall:[ \t]*(.*)$", text, re.M)
     need(len(statuses) == 1 and statuses[0].strip() in STATUSES, f"{path}: invalid overall")
@@ -341,7 +341,7 @@ def check_mission(
     gate_statuses = []
     for row in rows:
         cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
-        need(len(cells) >= 3 and cells[1] in STATUSES, f"{path}: invalid hard-gate status")
+        need(len(cells) == 3 and cells[1] in STATUSES, f"{path}: invalid hard-gate status")
         need(bool(cells[0]) and bool(cells[2]), f"{path}: hard gates require name and evidence")
         gate_statuses.append(cells[1])
     jobs = parse_jobs(sections["Jobs"], path, allow_legacy_scope=legacy)
@@ -377,6 +377,8 @@ def check_mission(
         check_final_review(sections["Final review"], path, overall, ident, jobs)
     if overall == "BLOCKED":
         need(not re.match(r"(?is)^none\b", sections["Blockers"]), f"{path}: overall BLOCKED requires a concrete blocker")
+
+    return overall
 
 def validate_mission(root: Path) -> None:
     path = root / SKILL_DIR / "templates/mission-view.md"
@@ -446,8 +448,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.mission is not None:
-            check_mission(read(args.mission), args.mission, instance=True)
-            print("PASS: current mission record is structurally consistent. Inspect the referenced evidence.")
+            overall = check_mission(read(args.mission), args.mission, instance=True)
+            print(f"Record structure OK. Declared mission status: {overall}. Inspect the referenced evidence.")
         else:
             validate(args.root or Path(__file__).resolve().parents[1])
             print("PASS: package structural contracts are valid; this is not runtime or product PASS")

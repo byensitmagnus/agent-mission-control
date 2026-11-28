@@ -116,6 +116,10 @@ def self_review(root):
     make_pass_ready(root)
     replace(root / TEMPLATE, "Reviewer: independent-reader", "Reviewer: Lead")
 
+def placeholder_review_evidence(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Evidence: review/receipt.txt", "Evidence: NOT VERIFIED. No receipt available.")
+
 def conflicting_review(root):
     make_pass_ready(root)
     replace(root / TEMPLATE, "Decision: APPROVE", "Decision: APPROVE\nDecision: REJECT")
@@ -303,6 +307,7 @@ def main() -> int:
         plugin_push: "plugin copy must not push multi-agent defaults",
         conflicting_status: "invalid overall", stale_approval: "approval must match",
         missing_review: "PASS requires independent approval", self_review: "independent named reviewer",
+        placeholder_review_evidence: "review evidence reference",
         conflicting_review: "duplicate final review field", bool_threads: "must be 1..32",
         pass_required_queued: "overall PASS forbids unfinished jobs",
         pass_required_running: "overall PASS forbids unfinished jobs",

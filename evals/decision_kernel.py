@@ -41,6 +41,7 @@ def approved_final_review(mission: dict[str, Any]) -> bool:
             and result.get("status") == "PASS"
             and isinstance(result.get("evidence"), str)
             and result["evidence"].strip()
+            and result["evidence"].strip().casefold() not in {"none", "not verified", "n/a", "unknown", "-"}
             for result in results.values()
         )
     )
@@ -671,6 +672,7 @@ def final_review_controls():
         "different-criterion": {"criteria": {"unrequested": {"status": "PASS", "evidence": "check"}}},
         "failed-criterion": {"criteria": {"output": {"status": "FAIL", "evidence": "incorrect row"}}},
         "unverified": {"criteria": {"output": {"status": "NOT VERIFIED", "evidence": "missing run"}}},
+        "placeholder-evidence": {"criteria": {"output": {"status": "PASS", "evidence": "NOT VERIFIED"}}},
         "missing-evidence": {"criteria": {"output": {"status": "PASS", "evidence": ""}}},
     }
     for name, change in mutations.items():

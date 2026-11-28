@@ -20,7 +20,9 @@ by path, query or line range. Keep the relevant result and a way to reopen it.
 
 For long work, checkpoint the current candidate, verified behavior, unresolved
 criterion and next executable action in the existing record. On resume, inspect
-the current files and environment before relying on that checkpoint.
+the files cited by the next check. Inspect `git status --short` and
+`git rev-parse HEAD` or compare the saved file digest outside Git. Reuse proof
+when the relevant contents, inputs and environment still match.
 
 ## Choose the smallest useful graph
 
@@ -64,7 +66,7 @@ edit, give one independent read-only reviewer the criteria, exact candidate
 (text, file or build), relevant sources and raw check results. Use a fresh subagent
 or the independent reviewer named by the user. Reuse prior approval only if it
 covers every criterion on this exact candidate. Leave out the author's verdict.
-This is the lead's final gate. Workers and reviewers return to the lead.
+The lead arranges review and resolves findings. Workers and reviewers return to the lead.
 
 > Try to disprove each material claim. Cite file and line for code findings.
 > Check each criterion against the candidate. Use a reproducible check where
