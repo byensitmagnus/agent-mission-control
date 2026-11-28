@@ -22,7 +22,12 @@ remaining authorized work; avoid making a separate supervisor or scout for every
 step. A researcher may help resolve a concrete uncertainty, not approve routine
 progress. Explicit independent acceptance requirements still apply.
 
-## Candidate selection needs a stable evaluator
+## AVO-style candidate selection
+
+AMC adapts NVIDIA's use of execution feedback and candidate lineage to a
+bounded comparison. The lead can use Context Diamond to evaluate independent
+variants against the same frozen inputs. Compare outcomes only after the
+correctness results and measurements for each candidate are available.
 
 Before an optimization comparison, freeze workload, correctness gates,
 environment, metric priority and attempt/time/resource budget. Reuse matching

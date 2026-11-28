@@ -1,6 +1,6 @@
 ---
 name: agent-mission-control
-description: "Use for a coding bug, feature, resume, or investigation that must show which checks ran. One lead works directly. Use a specialist for focused expertise or a fresh context. Fan out only independent jobs. Isolate parallel writers."
+description: "Use for coding tasks that need verifiable results and independent code review. One lead integrates the work. Use Context Diamond for independent jobs and AVO-style comparisons for a measurable optimization."
 ---
 
 # Agent Mission Control
@@ -26,26 +26,29 @@ when the relevant contents, inputs and environment still match.
 
 ## Choose the smallest useful graph
 
-Work directly on sequential tasks. Add a specialist when a bounded question
-needs different expertise or a fresh context. For a dependent handoff, name
-the upstream artifact and wait for it. Run independent jobs in parallel only
-when their value justifies coordination. Isolate parallel writers in host
-worktrees, sandboxes or enforced scopes. Otherwise serialize their writes.
+Work directly on a serial fix. Use one specialist for a question that needs
+different expertise. For two or more useful independent jobs, use Context
+Diamond: give each worker fresh context, the specific inputs, its scope and
+one check. Dispatch ready jobs together; wait for a named input only where it
+is needed. Isolate parallel writers in host worktrees or sandboxes. Without
+enforced isolation, serialize writes. Reconcile every expected return against
+its artifact before integrating. One lead and one final review cover the result.
 
 | When the task needs it | Read |
 |---|---|
-| Handoff, isolation or capability selection | [Work routing](references/packets.md) |
-| Investigation, repair or measured candidate comparison | [Execution feedback](references/optimization.md) |
+| Context Diamond, isolation or capability selection | [Work routing](references/packets.md) |
+| AVO-style optimization with a measurable objective, or a stalled repair | [Execution feedback](references/optimization.md) |
 | Release, migration, a changed acceptance rule or material uncertainty | [Independent proof](references/verification.md) |
 | Interruption or compacted history | [Reconciliation](references/resume.md#reconciliation) |
 | Costly retry, escalation or hard budget | [Resource checkpoint](references/resources.md) |
 | Domain roles, pre-publication checks or authorized schedules | [Specialists](references/specialists.md) |
 | A reusable lesson after the task | [Separate learning](references/learning.md) |
 
-Give each worker its folder, exact inputs, writable scope and acceptance check.
-Integrate each result against the actual candidate. A missing handoff stays
-open. Domain skills provide expertise within this mission. Follow an explicitly
-requested procedure and reuse its current proof. A failed gate remains open.
+For a measured optimization, record the incumbent, a fixed workload, behavior
+that must survive, the metric and an attempt or spend limit before variation.
+Reject a faster candidate that breaks a gate. Keep the incumbent on a tie or
+when the apparent gain falls inside measurement noise. Domain skills provide
+expertise inside this mission. Reuse current proof from an explicitly requested procedure.
 
 ## Development cadence
 
@@ -68,11 +71,14 @@ or the independent reviewer named by the user. Reuse prior approval only if it
 covers every criterion on this exact candidate. Leave out the author's verdict.
 Send the approved version. For a constrained text response, review the complete
 user-visible text and keep the review receipt in the session when the requested
-format leaves no room for it. The lead owns review and repair.
+format leaves no room for it. If the reviewer runs asynchronously, keep its
+handle and use the host's wait or completion notification. A second worker
+whose only job is to wait supplies no evidence.
 
 > Try to disprove each material claim. Cite file and line for code findings.
 > Check each criterion against the candidate. Use a reproducible check where
-> possible. For a judgment call, cite the passage or behavior and explain how
+> possible. If execution is denied, identify the untested criterion; cite any
+> supplied raw result that actually covers it. For a judgment call, cite the passage or behavior and explain how
 > it meets or misses the requirement. Return PASS, FAIL or NOT VERIFIED per
 > criterion with its evidence or missing input. Return APPROVE only if all
 > pass, otherwise REJECT. Keep optional suggestions separate. Do not edit
