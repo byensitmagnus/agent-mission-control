@@ -23,7 +23,7 @@ npx skills add byensitmagnus/agent-mission-control
 ```
 
 It asks which agents to install for; `-a claude-code` (or `codex`, `cursor`, …)
-chooses directly. The result is the same 16 runtime files as the checked path.
+chooses directly. The result is the same runtime tree as the checked path.
 
 **Claude Code plugin.** The repository is also a plugin marketplace. In Claude Code:
 
@@ -129,12 +129,14 @@ Read README.md in this project. In at most three bullets:
 - Name one limitation or unanswered question.
 
 Cite the README.md section heading for each bullet; do not guess line numbers.
-Do not change files, install anything, run project checks, or delegate.
+Keep this task read-only. Use the README as the evidence for final review.
+No executable project checks are needed.
 Say explicitly that no checks were run.
 ```
 
 **Task complete when:** each bullet is supported by the README, no project files
-changed, and the answer says checks were not run. This checks a bounded reading
+changed, the answer says no executable checks were run, and an independent
+reviewer checked the three claims against the selected README. This checks a bounded reading
 task. The answer alone proves neither skill loading nor application behavior.
 
 ## 4. Do one useful task

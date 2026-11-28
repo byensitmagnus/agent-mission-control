@@ -1,7 +1,7 @@
 {
   "name": "agent-mission-control",
-  "description": "One lead agent chooses a small route and reports the checks it ran; inspect the evidence before accepting risky work.",
-  "version": "0.2.0-candidate.16",
+  "description": "Use a lead agent for coding, investigation and resume. Check observed outcomes and get independent review of the final candidate.",
+  "version": "0.2.0-candidate.17",
   "author": {
     "name": "Byens IT"
   },

@@ -16,6 +16,15 @@ outcomes, deterministic checks where available, and an explicit missing-proof
 verdict follow vendor engineering guidance (**C**).
 [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
+## Context and repository checks, 2026-11-28
+
+AMC opens the real entry point and a representative input before expanding
+context. It passes evidence locations across handoffs and keeps completed
+review attached to the candidate in the mission record. The design draws on
+vendor engineering reports (**C**). The choice of record fields is local
+policy (**E**). [Context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+and [harness engineering](https://openai.com/index/harness-engineering/).
+
 ## Evidence grades
 
 | Grade | Meaning | May justify | Must not be treated as |

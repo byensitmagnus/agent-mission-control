@@ -28,6 +28,10 @@ def make_pass_ready(root: Path) -> None:
     path = root / TEMPLATE
     text = path.read_text(encoding="utf-8")
     text = text.replace("overall: NOT VERIFIED", "overall: PASS", 1)
+    text = text.replace("Reviewer: NOT VERIFIED", "Reviewer: independent-reader")
+    text = text.replace("Reviewed artifact: NOT VERIFIED", "Reviewed artifact: abcdef0123456789deadbeef")
+    text = text.replace("Decision: NOT VERIFIED", "Decision: APPROVE")
+    text = text.replace("Evidence: NOT VERIFIED", "Evidence: review/receipt.txt")
     text = text.replace("Current artifact: NOT VERIFIED", "Current artifact: abcdef0123456789deadbeef", 1)
     text = text.replace(
         "| Required acceptance check | NOT VERIFIED | No executed check yet |",
@@ -57,7 +61,7 @@ def duplicate_yaml(root):
 def duplicate_toml(root):
     path = next((root / "examples/codex/.codex/agents").glob("*.toml")); path.write_text(path.read_text(encoding="utf-8") + '\nname = "duplicate"\n', encoding="utf-8")
 def missing_packet_field(root): replace(root / SKILL / "templates/evidence-packet.md", "Blocking decision, if any:", "Removed field:")
-def empty_claims(root): replace(root / SKILL / "templates/evidence-packet.md", "Claims: No live claims until sources are inspected.", "Claims:")
+def empty_claims(root): replace(root / SKILL / "templates/evidence-packet.md", "Claims: For each criterion, name the observed outcome and a source, check or missing input.", "Claims:")
 def bad_mission_status(root): replace(root / TEMPLATE, "overall: NOT VERIFIED", "overall: MAYBE")
 def bad_evidence_status(root): replace(root / SKILL / "templates/evidence-packet.md", "Verdict: NOT VERIFIED", "Verdict: MAYBE")
 def bad_gate_status(root): replace(root / TEMPLATE, "| Required acceptance check | NOT VERIFIED |", "| Required acceptance check | MAYBE |")
@@ -69,10 +73,10 @@ def empty_authority(root): empty_section(root, "Authority")
 def ready_job(root): replace(root / TEMPLATE, REQUIRED_JOB, "| Required work | Lead | yes | ready | NOT VERIFIED | Named writable paths |")
 def complete_job(root): replace(root / TEMPLATE, REQUIRED_JOB, "| Required work | Lead | yes | complete | NOT VERIFIED | Named writable paths |")
 def unsafe_profile(root): replace(root / "examples/codex/.codex/agents/mission_reviewer.toml", 'sandbox_mode = "read-only"', 'sandbox_mode = "workspace-write"')
-def empty_lead_model(root): replace(root / "examples/codex/.codex/config.toml", 'model = "gpt-5.6-sol"', 'model = ""')
-def bad_lead_model(root): replace(root / "examples/codex/.codex/config.toml", 'model = "gpt-5.6-sol"', 'model = "not a model!"')
-def bad_child_model(root): replace(root / "examples/codex/.codex/config.toml", 'default_subagent_model = "gpt-5.6-luna"', 'default_subagent_model = "not a model!"')
-def bad_child_effort(root): replace(root / "examples/codex/.codex/config.toml", 'default_subagent_reasoning_effort = "medium"', 'default_subagent_reasoning_effort = "invented-effort"')
+def empty_lead_model(root): replace(root / "examples/codex/.codex/config.toml", '[agents]', 'model = ""\n[agents]')
+def bad_lead_model(root): replace(root / "examples/codex/.codex/config.toml", '[agents]', 'model = "not a model!"\n[agents]')
+def bad_child_model(root): replace(root / "examples/codex/.codex/config.toml", '[agents]', '[agents]\ndefault_subagent_model = "not a model!"')
+def bad_child_effort(root): replace(root / "examples/codex/.codex/config.toml", '[agents]', '[agents]\ndefault_subagent_reasoning_effort = "invented-effort"')
 def zero_threads(root): replace(root / "examples/codex/.codex/config.toml", "max_concurrent_threads_per_session = 3", "max_concurrent_threads_per_session = 0")
 def fiction_template(root): replace(root / SKILL / "templates/context-packet.md", "State the bounded job. Start as NOT VERIFIED.", "Inspect transport.py::should_send.")
 def plugin_push(root): replace(root / "scripts/package_plugin.py", "smallest useful workflow and finish with verified evidence", "coordinated agents in multi-agent software missions")
@@ -95,6 +99,33 @@ def svg_event(root): replace(root / SKILL / "assets/icon-small.svg", "<svg ", '<
 def svg_style_import(root): replace(root / SKILL / "assets/icon-small.svg", "</svg>", "<style>@import url(https://example.test/x.css);</style></svg>")
 def placeholder(root):
     path = root / "README.md"; path.write_text(path.read_text(encoding="utf-8") + "\nTODO unfinished\n", encoding="utf-8")
+
+def conflicting_status(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "overall: PASS", "overall: PASS\noverall: FAIL")
+
+def stale_approval(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Reviewed artifact: abcdef0123456789deadbeef", "Reviewed artifact: abcdef0123456789previous")
+
+def missing_review(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Decision: APPROVE", "Decision: NOT VERIFIED")
+
+def self_review(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Reviewer: independent-reader", "Reviewer: Lead")
+
+def placeholder_review_evidence(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Evidence: review/receipt.txt", "Evidence: NOT VERIFIED. No receipt available.")
+
+def conflicting_review(root):
+    make_pass_ready(root)
+    replace(root / TEMPLATE, "Decision: APPROVE", "Decision: APPROVE\nDecision: REJECT")
+
+def bool_threads(root):
+    replace(root / "examples/codex/.codex/config.toml", "threads_per_session = 3", "threads_per_session = true")
 
 def pass_required_queued(root):
     make_pass_ready(root)
@@ -248,6 +279,13 @@ def skill_over_budget(root): path = root / SKILL / "SKILL.md"; path.write_text(p
 def too_many_runtime_files(root): [(root / SKILL / f"references/extra-{n}.md").write_text("extra", encoding="utf-8") for n in range(5)]
 
 def main() -> int:
+    legacy = subprocess.run(
+        [sys.executable, str(VALIDATOR), "--mission", str(ROOT / "MISSION.md")],
+        capture_output=True, text=True,
+    )
+    if legacy.returncode != 1 or "invalid schema_version" not in legacy.stderr:
+        print("FAIL: standalone check accepted an archived version 1 record", file=sys.stderr)
+        return 1
     from validate import srcset_urls
     assert list(srcset_urls('a.svg 1x,b.svg 2x')) == ['a.svg', 'b.svg']
     assert list(srcset_urls('data:image/png;base64,AAAA 1x, b.svg 2x')) == ['data:image/png;base64,AAAA', 'b.svg']
@@ -267,6 +305,10 @@ def main() -> int:
         zero_threads: "max_concurrent_threads_per_session must be 1..32",
         fiction_template: "blank templates must not contain case fiction",
         plugin_push: "plugin copy must not push multi-agent defaults",
+        conflicting_status: "invalid overall", stale_approval: "approval must match",
+        missing_review: "PASS requires independent approval", self_review: "independent named reviewer",
+        placeholder_review_evidence: "review evidence reference",
+        conflicting_review: "duplicate final review field", bool_threads: "must be 1..32",
         pass_required_queued: "overall PASS forbids unfinished jobs",
         pass_required_running: "overall PASS forbids unfinished jobs",
         pass_required_fail: "overall PASS requires required jobs completed with PASS",
@@ -325,8 +367,8 @@ def main() -> int:
             print("FAIL: legitimate PASS with superseded optional job rejected", file=sys.stderr); return 1
     with tempfile.TemporaryDirectory() as directory:
         copy = Path(directory) / "repo"; shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        replace(copy / "examples/codex/.codex/config.toml", 'model = "gpt-5.6-sol"', 'model = "claude-opus-4"')
-        replace(copy / "examples/codex/.codex/config.toml", 'default_subagent_model = "gpt-5.6-luna"', 'default_subagent_model = "gpt-oss-20b"')
+        replace(copy / "examples/codex/.codex/config.toml", '[agents]', 'model = "claude-opus-4"\n[agents]')
+        replace(copy / "examples/codex/.codex/config.toml", '[agents]', '[agents]\ndefault_subagent_model = "gpt-oss-20b"')
         replace(copy / "examples/codex/.codex/config.toml", "max_concurrent_threads_per_session = 3", "max_concurrent_threads_per_session = 5")
         (copy / "examples/codex/.codex/agents/mission_verifier.toml").unlink()
         if run(copy).returncode:

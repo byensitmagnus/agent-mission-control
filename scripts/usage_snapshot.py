@@ -32,6 +32,7 @@ def summarize(path, since, started_at=None):
     previous = None
     totals = dict.fromkeys(KEYS, 0)
     measured = False
+    active_session = False
     baseline_known = True
     resets = 0
     first = None
@@ -46,6 +47,8 @@ def summarize(path, since, started_at=None):
         data = event.get('payload', {})
         kind = event.get('type')
         active = timestamp(event.get('timestamp')) >= cutoff
+        if active and kind != 'session_meta':
+            active_session = True
         if kind == 'turn_context':
             model = {key: data.get(key) for key in ('model', 'effort')}
         if kind == 'response_item':
@@ -63,24 +66,34 @@ def summarize(path, since, started_at=None):
             continue
         info = data['info']
         current = info.get('total_token_usage')
-        if not isinstance(current, dict) or any(not isinstance(current.get(k), int) for k in KEYS):
+        if current is None:
             continue
+        if (not isinstance(current, dict)
+                or any(type(current.get(k)) is not int or current[k] < 0 for k in KEYS)
+                or current['cached_input_tokens'] > current['input_tokens']):
+            raise ValueError('invalid cumulative token counters')
         reset = previous is not None and any(current[k] < previous[k] for k in KEYS)
         if active:
+            first_in_window = not measured
             if not measured and previous is None and (start is None or start < cutoff):
                 baseline_known = False
             measured = True
             resets += int(reset)
+            delta = {key: current[key] - previous[key] for key in KEYS} if previous and not reset else current
+            if delta['cached_input_tokens'] > delta['input_tokens']:
+                raise ValueError('cached token increment exceeds input token increment')
             for key in KEYS:
-                totals[key] += current[key] - (previous[key] if previous and not reset else 0)
-            if first is None:
-                first = info.get('last_token_usage', {}).get('input_tokens')
+                totals[key] += delta[key]
+            if first_in_window:
+                last_usage = info.get('last_token_usage')
+                if isinstance(last_usage, dict):
+                    first = last_usage.get('input_tokens')
             last_time = event.get('timestamp')
             if model and model not in models:
                 models.append(model)
         previous = current
     return {'usage': totals if measured and baseline_known else None, 'start_baseline_known': baseline_known, 'has_counters_in_window': measured, 'last_counter_at': last_time,
-            'first_observed_call_input': first, 'counter_resets': resets,
+            'has_activity_in_window': active_session, 'first_observed_call_input': first, 'counter_resets': resets,
             'tool_calls': calls, 'models': models,
             'visible_initial_message_chars_by_role': initial, 'initial_markers': markers}
 
@@ -91,7 +104,8 @@ def snapshot(directory, root_id, since, expected=()):
         first = next(events(path), {})
         meta = first.get('payload', {})
         source = meta.get('source', {})
-        spawn = source.get('subagent', {}).get('thread_spawn', {}) if isinstance(source, dict) else {}
+        subagent = source.get('subagent') if isinstance(source, dict) else None
+        spawn = subagent.get('thread_spawn', {}) if isinstance(subagent, dict) else {}
         if meta.get('id'):
             if meta['id'] in index:
                 raise ValueError(f'duplicate session id: {meta["id"]}')
@@ -108,15 +122,17 @@ def snapshot(directory, root_id, since, expected=()):
             continue
         path, meta, spawn = index[key]
         row = summarize(path, since, meta.get("timestamp"))
-        if key != root_id and not row['has_counters_in_window'] and not row['tool_calls'] and meta.get('timestamp') is not None and timestamp(meta['timestamp']) < cutoff:
+        if key != root_id and not row['has_activity_in_window'] and meta.get('timestamp') is not None and timestamp(meta['timestamp']) < cutoff:
             continue
-        row.update(id=key, parent=spawn.get('parent_thread_id'), agent=spawn.get('agent_path') or 'controller')
+        agent = spawn.get('agent_path') or ('controller' if key == root_id else None)
+        row.update(id=key, parent=spawn.get('parent_thread_id'), agent=agent)
         rows.append(row)
     missing = sorted(set(expected) - {row['agent'] for row in rows})
-    totals = {key: sum(row['usage'][key] for row in rows if row['usage'] is not None) for key in KEYS}
+    measured = [row for row in rows if row['usage'] is not None]
+    totals = {key: sum(row['usage'][key] for row in measured) for key in KEYS} if measured else None
     by_agent = {}
-    for row in rows:
-        if row['usage'] is None:
+    for row in measured:
+        if row['agent'] is None:
             continue
         bucket = by_agent.setdefault(row['agent'], dict.fromkeys(KEYS, 0))
         for key in KEYS:
@@ -129,7 +145,7 @@ def snapshot(directory, root_id, since, expected=()):
             'limitations': ['Snapshot ends at each session last_counter_at, not at final billing.',
               'Unflushed usage, active tool work and the final response may be absent.',
               'Cached input is included in input; no monetary cost estimate.',
-              'Agent names come from native spawn metadata; missing names are not inferred.',
+              'Unnamed descendants count towards observed totals and stay outside named-agent buckets.',
               'Visible message characters do not include all host/tool input and are not token attribution.']}
 
 def main():

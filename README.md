@@ -15,8 +15,10 @@
 
 [Open full-size diagram](docs/assets/amc-flow.svg) · [Mobile layout](docs/assets/amc-flow-mobile.svg)
 
-**AMC is a portable skill, not a graph runtime.** The paths are conditional;
-the lead selects workers as needed. Before delivery, a separate reviewer checks each requirement on the finished candidate. Rejected criteria go back for repair and review. [See the decision rules](docs/how-it-works.md).
+AMC works inside your coding assistant. The lead starts at the entry point you
+use, checks an observable outcome and brings in specialists as needed. An
+independent reviewer checks each requirement on the finished candidate.
+The lead fixes rejected criteria and submits the new version for review. [See the decision rules](docs/how-it-works.md).
 
 ## Try it on a real task
 

@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 overall: NOT VERIFIED
 
 # Mission View — populated demonstration, not live evidence
@@ -50,6 +50,13 @@ Edges: the deadline and retry investigations need no earlier output, so they
 may run in parallel. Implementation is sequential and needs their evidence
 results and the captured baseline. Review is sequential and needs the
 implementation candidate.
+
+## Final review
+
+Reviewer: NOT VERIFIED
+Reviewed artifact: NOT VERIFIED
+Decision: NOT VERIFIED
+Evidence: NOT VERIFIED
 
 ## Blockers
 

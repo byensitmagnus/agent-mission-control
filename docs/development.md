@@ -71,6 +71,14 @@ The fixtures intentionally contain broken examples for regression controls.
 They are not production implementations. Replay C# executes as trusted local
 code; the runner is not a sandbox for untrusted submissions.
 
+## Check a mission record
+
+From this checkout, validate a filled version 2 record with
+`python scripts/validate.py --mission ../my-app/MISSION.md`. Exit zero means
+its declarations agree. The output prints the declared mission status separately. Inspect the review receipt, candidate and check
+output before relying on a PASS. Short tasks can use the same review directly
+in their session. The repository's version 1 mission is a historical record.
+
 ## Improve the project
 
 Follow [CONTRIBUTING](../CONTRIBUTING.md). Justify a change with a reproducible bug,

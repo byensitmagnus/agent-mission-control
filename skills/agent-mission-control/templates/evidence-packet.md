@@ -2,7 +2,7 @@
 
 Verdict: NOT VERIFIED
 Artifact identity checked: NOT VERIFIED. Name the commit, snapshot or digest and dirty state when relevant.
-Claims: No live claims until sources are inspected.
+Claims: For each criterion, name the observed outcome and a source, check or missing input.
 Files and symbols inspected or changed: None yet.
 Commands run and observed results: None yet.
 Acceptance-check result: NOT VERIFIED

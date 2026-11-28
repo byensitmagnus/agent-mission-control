@@ -27,6 +27,12 @@ for the optional profile and package format, not a host compatibility matrix.
 Structural validation checks the supplied example; it does not prove that a
 host loaded its models, permissions, roles or concurrency settings.
 
+## Current profile
+
+The example leaves the lead and subagent model settings unset. Named roles
+specify their reasoning effort. Existing host defaults and explicit overrides
+still apply. [OpenAI subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+
 ## 2026-09-12 source check
 
 Current official documentation describes trusted project role discovery from

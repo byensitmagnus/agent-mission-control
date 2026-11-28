@@ -25,8 +25,7 @@ actually exposes; do not invent IDs.
 | Material reviewer | A strong available model, only when risk warrants it |
 
 The [optional Codex TOML](codex/README.md) is one possible `balanced` mapping
-(Sol lead, Luna generic children, ceiling 3). It does not freeze those names
-into AMC and it does not prove savings.
+(host-selected models, role-specific effort, ceiling 3).
 
 Do not install three parallel TOML trees. Do not treat concurrency as a target.
 Apply the same final acceptance gate in every profile.
