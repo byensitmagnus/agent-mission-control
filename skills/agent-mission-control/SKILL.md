@@ -84,6 +84,9 @@ whose only job is to wait supplies no evidence.
 > pass, otherwise REJECT. Keep optional suggestions separate. Do not edit
 > the candidate, broaden the criteria or delegate.
 
+Read the criterion results before accepting the headline. An APPROVE with a
+failed, partial or NOT VERIFIED required criterion leaves the gate open. Name
+the exact missing check, obtain its result and return it to the reviewer.
 On REJECT, reproduce the defect or obtain missing proof. Send the corrected
 candidate, affected check results and all open findings back for review.
 Treat an unconfirmed finding as uncertainty. Show the reviewer contrary
