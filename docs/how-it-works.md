@@ -35,7 +35,7 @@ These are illustrative routes, not recorded executions or mandatory pipelines.
 AMC is a portable **skill**, not a runtime SDK or graph framework. Hosts own
 the loop, sandbox and traces. See [field state](field-state.md).
 
-## Context and dependencies
+## Context Diamond and dependencies
 
 Suppose a feature needs an export format and a permission check. Those two
 investigations can read the same source independently. Implementation needs
@@ -60,6 +60,8 @@ and what evidence to return. Load additional context when a real gap appears.
 Return findings with source paths, unresolved facts and the next useful check;
 do not send the full conversation by default. This is AMC's use of context and
 graph engineering: enough information at the step that needs it.
+
+When both findings arrive, check their job IDs and source evidence. A duplicate reply cannot stand in for an unanswered question. With an asynchronous reviewer, wait on the existing handle.
 
 The lead records decisions and accepted artifact identities in the existing
 mission record. After interruption, it checks current files and writer status

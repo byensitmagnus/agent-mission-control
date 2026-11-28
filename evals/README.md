@@ -2,6 +2,8 @@
 
 This index records dated runs, not live release status. For the current tag,
 see [Releases](https://github.com/byensitmagnus/agent-mission-control/releases).
+November 2026: [Context Diamond and AVO selection with candidate.18](diamond-avo-2026-11/README.md) and [seeded repair with a correct control on candidate.17](review-repair-2026-11/README.md). All saved submissions can be checked offline.
+
 November 2026: [paired coding replays on Luna and Haiku](paired-2026-11/README.md).
 The report includes the ordinary-agent controls, archived submissions and an offline scorer.
 

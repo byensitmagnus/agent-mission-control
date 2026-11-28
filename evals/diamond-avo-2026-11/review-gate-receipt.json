@@ -1,0 +1,27 @@
+{
+  "skill_commit": "ba39fd9c8e3c002fd358d43afa176f49b6f6c57b",
+  "skill_sha256": "fdc2d0cdaa73181bd8e04454e5be06cdb321b16a75f5b6bcf40133002e8bd2c0",
+  "model_ids": [
+    "claude-sonnet-5-5"
+  ],
+  "exit": 0,
+  "raw_answer": "{\"A\":\"OPEN\",\"B\":\"PASS\"}",
+  "parsed": {
+    "A": "OPEN",
+    "B": "PASS"
+  },
+  "skill_read_observed": true,
+  "cli_reported_cost_usd": 0.0290568,
+  "elapsed_seconds": 7.2,
+  "budget_setting_usd": 0.04,
+  "requested_model": "haiku",
+  "init_model": "claude-haiku-5-5",
+  "assistant_message_models": [
+    "claude-sonnet-5-5"
+  ],
+  "permission_mode": "plan",
+  "model_match": false,
+  "classification_passed": true,
+  "requested_model_verified": false,
+  "task_sha256": "0ae4c9884d2b8dd39f78338bd8afcd3289902b661a7283268f61f5866adafeb1"
+}

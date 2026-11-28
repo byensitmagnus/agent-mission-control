@@ -238,7 +238,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.00894374
     },
     {
       "host": "haiku",
@@ -270,7 +271,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.00317645
     },
     {
       "host": "haiku",
@@ -302,7 +304,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.00933724
     },
     {
       "host": "haiku",
@@ -339,7 +342,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.022723795
     },
     {
       "host": "haiku",
@@ -381,7 +385,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.00980051
     },
     {
       "host": "haiku",
@@ -413,7 +418,8 @@
         "groups_passed": 4,
         "groups_total": 4,
         "passed": true
-      }
+      },
+      "cli_reported_cost_usd": 0.00272395
     }
   ]
 }

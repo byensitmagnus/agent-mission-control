@@ -91,7 +91,7 @@ class PackagePluginTests(unittest.TestCase):
             self.assertIn("independent jobs", manifest["description"])
             self.assertEqual(
                 manifest["interface"]["shortDescription"],
-                "Direct coding, focused specialists and checked evidence",
+                "Coding with scoped subagents and independent review",
             )
             self.assertIn("smallest useful workflow", manifest["interface"]["defaultPrompt"][0])
             self.assertIn("verified evidence", manifest["interface"]["defaultPrompt"][0])

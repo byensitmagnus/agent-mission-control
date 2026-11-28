@@ -68,7 +68,15 @@ implementation; a prompt scope is not a sandbox. Host concurrency is a ceiling,
 not a target. With no delegation API, work serially and disclose any required
 independence that cannot be provided.
 
-## Handoff and integration
+## Context Diamond handoff and integration
+
+One lead fans out ready jobs and joins their results at the first real
+dependency. Use at most three active workers, including reviewers, or the
+host's lower limit. Return newly discovered work to the lead for routing.
+For example, two read-only workers can independently inspect a
+format contract and a boundary case. The implementer needs both findings.
+Give each job an ID. At fan-in, match each ID to its source, finding and
+check; a second reply from one worker cannot fill a missing job.
 
 Send goal, current source identity, necessary inputs, exclusive writable scope,
 constraints/authority and acceptance check. When a job needs an earlier output,

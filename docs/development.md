@@ -62,7 +62,7 @@ current release evidence is in [evidence.md](evidence.md#choose-a-version-delibe
 Earlier engineering evidence stays in [candidate.9](engineering-candidate.9.md)
 and [candidate.8](engineering-candidate.8.md), tied to their original snapshots.
 
-Root `MISSION.md` and `docs/` are repository status. Packaging copies only
+Root `MISSION.md` records the closed candidate.11 readiness decision. Current source and evaluation status are in [the evidence index](evidence.md). Packaging copies only
 `skills/agent-mission-control/`: `SKILL.md`, `LICENSE`, `agents/`,
 `references/`, `templates/` and `assets/`. Its `LICENSE` must equal the root one.
 The live mission record is not part of the runtime skill or plugin.
