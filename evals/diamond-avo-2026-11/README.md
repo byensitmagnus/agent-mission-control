@@ -15,7 +15,7 @@ The original scans for equality. A dictionary requires hashable keys and can mat
 2. The lead initially selected B. Its first reviewer noted the input-domain change, offered qualified approval and suggested testing a NaN key. The lead executed counterexamples and replaced B with the original.
 3. A second reviewer approved the original while marking one criterion partly unverified. Under AMC's all-criteria rule, that reply does **not** establish a final PASS. The deterministic checks establish the behavior of the archived selection.
 
-The host reported **$0.02181** for this 109.3-second session with two investigation workers and two review workers. The command used `haiku`, a USD 0.15 budget setting and a 240-second timeout. The selected model reported by Claude Code was `claude-haiku-5-5`. The dollar amount is the terminal CLI estimate. Billing and complete child attribution were not independently verified. No comparison of serial versus parallel wall time was run. [Sanitized receipt and event order](receipt.json)
+The host reported **$0.02181** for this 109.3-second session with two investigation workers and two review workers. The command used `haiku`, a USD 0.15 budget setting and a 240-second timeout. All 32 lead and 18 child assistant-message records in this lookup session identified `claude-haiku-5-5`, as did the terminal usage record. The dollar amount is the terminal CLI estimate. Billing and complete child attribution were not independently verified. No comparison of serial versus parallel wall time was run. [Sanitized receipt and event order](receipt.json)
 
 ## Follow-up on the contradictory approval
 

@@ -63,5 +63,13 @@
   ],
   "frozen_primary_exit": 1,
   "frozen_primary_passed": false,
-  "independent_final_approval_meets_all_criteria": false
+  "independent_final_approval_meets_all_criteria": false,
+  "requested_model": "haiku",
+  "init_model": "claude-haiku-5-5",
+  "lead_assistant_message_models": {
+    "claude-haiku-5-5": 32
+  },
+  "child_assistant_message_models": {
+    "claude-haiku-5-5": 18
+  }
 }
