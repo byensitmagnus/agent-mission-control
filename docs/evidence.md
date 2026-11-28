@@ -11,6 +11,8 @@ another orchestration tool or an assistant working directly.
 | Can candidate.18 coordinate independent investigations and test an optimization? | Two Haiku jobs overlapped. A faster alternative changed behavior. The lead kept the incumbent. The original scorer and subsequent preservation probes disagree. | [Lookup selection](../evals/diamond-avo-2026-11/README.md) |
 | Does candidate.17 repair a known defect and preserve an already correct implementation? | Both ordinary and AMC Haiku runs passed 1,686 frozen examples per submission. AMC added a separate code review on both tasks; the defect reviewer had prior diagnostic context. | [Cooldown repair and control](../evals/review-repair-2026-11/README.md) |
 
+Both candidate.17 studies used the same Git skill tree, `5ab6340d9cf3e171e9c4b0477d482be0505251cf`, at repository revisions `c13bd4b` and `929b511`. The candidate.18 lookup and later receipt-classification probe name their respective skill revisions in the report.
+
 ## Paired coding replays
 
 The [November comparison](../evals/paired-2026-11/README.md) runs the same

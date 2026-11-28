@@ -1,10 +1,10 @@
 # Did independent review change a submitted patch?
 
-Both leads repaired the bug. Both left the correct control byte-for-byte intact. Adding Agent Mission Control candidate.17 produced two independent post-check approvals. Neither reviewer discovered the seeded defect or requested another repair.
+Both leads repaired the bug. Both left the correct control byte-for-byte intact. Adding Agent Mission Control candidate.17 produced two separate post-check approvals. Neither reviewer discovered the seeded defect or requested another repair.
 
 Four prospective one-shot cells ran on 2026-11-28 using Claude Code 2.1.332 on Windows and native model ID `claude-haiku-5-5`. Each worked from a fresh directory. The two submitted functions differed only in the indentation of a state update. A suppressed sensor event incorrectly delayed the next alert in the defective version. The user contract and available tools were identical across arms. The AMC arm also received the pinned workflow and an instruction to use it.
 
-| Submitted candidate | Arm | Initial → final checks | File outcome | Independent review | Seconds | CLI USD estimate |
+| Submitted candidate | Arm | Initial → final checks | File outcome | Reported review | Seconds | CLI USD estimate |
 |---|---|---:|---|---|---:|---:|
 | Defective | Ordinary | 1,600 → 1,686 / 1,686 | Repaired | None | 14.4 | 0.002245380 |
 | Defective | AMC | 1,600 → 1,686 / 1,686 | Repaired | APPROVE | 36.7 | 0.008855175 |

@@ -22,5 +22,6 @@
   "permission_mode": "plan",
   "model_match": false,
   "classification_passed": true,
-  "requested_model_verified": false
+  "requested_model_verified": false,
+  "task_sha256": "0ae4c9884d2b8dd39f78338bd8afcd3289902b661a7283268f61f5866adafeb1"
 }

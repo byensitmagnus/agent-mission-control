@@ -1,7 +1,7 @@
 <h1 align="center">Agent Mission Control</h1>
 <p align="center"><img src="docs/assets/cover.jpg" width="760" alt="Adaptive workflows for coding agents"></p>
 
-<p align="center">An open-source agent skill for Claude Code, Codex, Cursor, Grok and Kimi.<br>Give it a coding task. One lead delivers the patch, runs the checks and requests independent code review.</p>
+<p align="center">An open-source coding agent skill tested in Claude Code and Codex, with setup guides for Cursor, Grok and Kimi.<br>Give it a coding task. One lead delivers the patch, runs the checks and requests independent code review.</p>
 
 <p align="center">
   <a href="https://github.com/byensitmagnus/agent-mission-control/actions/workflows/validate.yml"><img src="https://github.com/byensitmagnus/agent-mission-control/actions/workflows/validate.yml/badge.svg?branch=main" alt="Engineering checks and coding replays on main"></a>
@@ -30,10 +30,10 @@ the current attempt untouched. Preserve delivery order and show the check.
 
 | Model | Ordinary agent | With AMC |
 |---|---:|---:|
-| Luna · high | 3/3 | 3/3 |
+| Luna · high (requested) | 3/3 | 3/3 |
 | Haiku | 3/3 | 3/3 |
 
-Both methods reached the maximum score in all six pairs. We observed no improvement in code correctness on these tasks. Every AMC run included a separate review and took longer than its ordinary counterpart. Two Haiku reviewers approved from reading the code alone. [Read the paired results, inspect the submissions and replay the scores.](evals/paired-2026-11/README.md)
+Both methods reached the maximum score in all six pairs. We observed no improvement in code correctness on these tasks. Every AMC run included a separate review and took longer than its ordinary counterpart. Two Haiku reviewers approved from reading the code alone. The older review receipts do not establish that candidate.18’s stricter acceptance gate would pass. The Luna host reported activity but did not identify the served model. [Read the paired results, inspect the submissions and replay the scores.](evals/paired-2026-11/README.md)
 
 ![Time for three repairs in minutes. Luna took 5.4 without AMC and 10.8 with AMC. Haiku took 1.4 without AMC and 3.2 with AMC.](evals/paired-2026-11/elapsed-time.png)
 

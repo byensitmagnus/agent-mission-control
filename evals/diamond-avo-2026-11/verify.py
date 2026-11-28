@@ -36,6 +36,8 @@ def main():
         if probe(STUDY / name) != expected:
             raise ValueError(f"Preservation evidence changed for {name}")
     gate = json.loads((STUDY / "review-gate-receipt.json").read_text(encoding="utf-8"))
+    if hashlib.sha256((STUDY / "review-gate-task.md").read_bytes()).hexdigest() != gate["task_sha256"]:
+        raise ValueError("The review-gate task has changed")
     if json.loads(gate["raw_answer"]) != {"A": "OPEN", "B": "PASS"}:
         raise ValueError("The archived receipt classifications do not meet the frozen expectation")
     print(run.stdout.strip())
