@@ -8,6 +8,14 @@ desktop OS.
 This file classifies sources, compares mechanisms (not brands), and records
 what AMC takes. It does not prove that AMC improves quality, price or speed.
 
+## Final review policy, 2026-11-28
+
+Default independent review of each completed task is an AMC product decision
+(**E**). A small task can have a single pass/fail criterion. Observable
+outcomes, deterministic checks where available, and an explicit missing-proof
+verdict follow vendor engineering guidance (**C**).
+[Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
 ## Evidence grades
 
 | Grade | Meaning | May justify | Must not be treated as |
@@ -51,7 +59,7 @@ What each system can **enforce in code** versus what AMC can **ask a host to do*
 | Persistent state / resume | Host session + git | Checkpointers, workflow resume, hosted event logs | Daemon + worktrees | Codex session | Plan/todo files | Compact mission record; reconcile before trust |
 | Model routing | Native model/effort | Router functions, per-node models | Adapter-dependent | Explicit role pins | Model hints in SDD | Capability classes; host maps names |
 | Writer isolation | Worktrees, sandbox, Cloud VMs | Sandbox clients, branch context — still code, not magically exclusive files | Implemented worktrees | Relies on Codex | Worktree skill | **Ask the host**; serialize if unavailable |
-| Verification | User + tests | Guardrails, graph nodes | Auto-review service | Reviewer role | Per-task review in SDD | Risk-based independent review; lead accepts |
+| Verification | User + tests | Guardrails, graph nodes | Auto-review service | Reviewer role | Per-task review in SDD | Final independent review; depth follows risk; lead accepts |
 | Observability | Host traces/UI | Built-in tracing (OpenAI SDK default on), middleware | Live board | Token notes | Session text | Mission fields; no AMC tracer |
 | Human-in-the-loop | Host approvals | Interrupts, HITL nodes, Managed Agents | Desktop | Host | User partner | Authority/stop rules; host owns the dialog |
 | Offline learning | None built in | Eval services optional | None | None | None | SkillOpt-like split, never mid-run |

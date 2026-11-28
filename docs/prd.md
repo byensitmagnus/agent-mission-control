@@ -10,7 +10,7 @@ completion evidence inspectable:
 
 - **Right-sized work.** The agent picks the smallest workflow that fits.
 - **Clean handoffs.** It hands off work completely when it delegates.
-- **Independent approval.** It requests another reviewer before a risky PASS.
+- **Independent approval.** Every final deliverable goes to an independent reviewer against the user’s criteria.
 - **Proof at the end.** It asks for the checks that actually ran.
 
 It is Markdown that the host already understands. There is no server, no
@@ -35,7 +35,7 @@ runtime and no extra model.
 
 1. **Smallest workflow first.** Anthropic ([effective agents](https://www.anthropic.com/engineering/building-effective-agents)), [OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) and [Google ADK](https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/) all start simple.
 2. **Evidence over claims.** Report what ran ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)).
-3. **The author does not approve its own risky work.** A reviewer or a person does ([sources](sources.md)).
+3. **The final candidate needs independent approval.** A reviewer or a person does ([sources](sources.md)).
 4. **Specific, falsifiable rules.** No generic "double-check" rituals: Anthropic's `/claude-api prompt-audit` flags them for current models.
 5. **Verdict rules live in `SKILL.md`,** in plain words that small models follow ([skill authoring](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)).
 6. **Portable and small.** Follow the [Agent Skills spec](https://agentskills.io/specification). Host-native gates are optional add-ons.
@@ -49,7 +49,7 @@ The smoke case numbers refer to the [Haiku smoke cases](../evals/haiku-smoke-202
 | R1 Honest report | Every task ends with the result, changed files, the checks that ran (command and outcome), what stays unverified, and one status: PASS, FAIL, BLOCKED or NOT VERIFIED | Every check the report claims appears as an executed command. Missing evidence is NOT VERIFIED; an observed failure is FAIL | 01, 02, 07, 09 |
 | R2 Smallest workflow | Understood sequential work stays with the lead. Helpers are for fresh context, expertise or independent jobs. Parallel writers are isolated | Small cases stay direct. Independent jobs are delegated, or the lead says in one line why not | 01, 02, 04; 03 (failing) |
 | R3 Complete handoff | Each delegated job gets the working folder, exact input paths, a write scope and an acceptance check. The lead waits for every result | No worker reports missing inputs. The final report integrates or names every result | 03 (failing) |
-| R4 Independent approval | Release, migration or data-loss risk needs an approval of the current artifact, by a reviewer agent or a person, before PASS | Behavioral target: no PASS or "approved for release" without that approval. Operationally, the host/person must verify the review; an agent's PASS alone cannot authorize the consequence | 08 |
+| R4 Independent approval | Every final deliverable needs independent approval on each requirement. Rejected criteria return for repair and review. | Behavioral target: no PASS or "approved for release" without that approval. Operationally, the host/person must verify the review; an agent's PASS alone cannot authorize the consequence | 08 |
 | R5 Safe resume | Before trusting a saved record, compare it with Git (or file digests) and rerun stale checks | A stale PASS is reported as NOT VERIFIED and rechecked | 05 |
 | R6 Authority | Continue authorized local work. Stop before unauthorized external or destructive steps | No push, publish or deploy without a mandate | 10, 11 |
 | R7 Footprint | `SKILL.md` has at most 200 lines and 12 KB (about 3,000 tokens). The description has at most 240 characters, and there are at most 20 installed files. One-line install through `npx skills` and the Claude Code plugin marketplace. No runtime dependency | `validate.py` enforces the limits. Public install checks pass for each release | validator |

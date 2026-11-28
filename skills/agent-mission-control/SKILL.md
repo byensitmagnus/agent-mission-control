@@ -25,15 +25,14 @@ or context change does not automatically require a full evaluator or review cycl
 Do not turn ordinary multi-step coding into a standing plan/test/release pipeline.
 Acceptance follows the requested deliverable and its criteria. Reuse checks when
 relevant code, test inputs and environment still match; a documentation-only commit
-does not invalidate product evidence. Review belongs at material risk, release or
-changed acceptance rules, not after each internal edit.
+does not invalidate product evidence. Review the completed deliverable once it is ready for acceptance.
 Explicit user stop or pause immediately suspends the old mission.
 
 ## Choose the smallest useful graph
 
 AMC chooses the smallest graph that can raise verifiable capacity within the
 user's budget. For ordinary sequential coding, stay with the lead: implement,
-check, finish. Stronger-lead plus cheaper-worker is optional, not identity.
+check, then submit the candidate for final review. Stronger-lead plus cheaper-worker is optional, not identity.
 A bounded specialist may run when focused expertise or a fresh context earns its
 coordination cost. If it needs an earlier output, the handoff names that
 artifact. Parallel fan-out is only for jobs that do not need each other's output.
@@ -41,13 +40,13 @@ Parallel writers need host isolation.
 
 | When | Do |
 |---|---|
-| Understood sequential work | Direct: implement, check, finish |
+| Understood sequential work | Lead implements and checks, then requests final review |
 | Important uncertainty about scope or dependencies | Cheap scout; the scout advises, the lead decides |
 | Focused expertise or a fresh context | Bounded specialist with only the needed inputs |
 | Real dependency on earlier work | Sequential specialist; the handoff names that artifact |
 | Genuinely independent ready jobs | Fan-out exclusive scopes; the lead fans in |
 | Parallel writers | Host isolation (worktree, sandbox, VM or permissions); otherwise serialize |
-| Material risk or a changed acceptance rule | Independent review; the lead still accepts |
+| Final deliverable | Independent acceptance review, with deeper checks for material risk |
 | Unpredictable complex slice, or an expensive wrong PASS | The author's assessment is insufficient; gather appropriate independent evidence, then the lead accepts |
 | Long or interrupted work | Compact mission record; reconcile files before trusting it |
 | Measurable candidate selection | Frozen evaluator and recoverable baseline |
@@ -84,6 +83,36 @@ AMC owns this workflow; do not hand the task to another orchestrator in sequence
 Honor an explicitly requested procedure, name that owner and reuse its proof.
 A failed procedure cannot be bypassed to evade a gate.
 
+## Final acceptance review
+
+At intake, turn the user's request and constraints into observable criteria.
+One sentence suffices for a small task. Keep the criteria fixed unless the user
+changes scope or stronger evidence clarifies the original requirement.
+
+Before delivering any completed AMC task, including a text answer or a small
+edit, give one independent read-only reviewer the criteria, exact candidate
+(text, file or build), relevant sources and raw check results. Use a fresh subagent
+or the independent reviewer named by the user. Reuse prior approval only if it
+covers every criterion on this exact candidate. Leave out the author's verdict.
+This is the lead's final gate. Workers and reviewers return to the lead.
+
+> Check each criterion against the candidate. Use a reproducible check where
+> possible. For a judgment call, cite the passage or behavior and explain how
+> it meets or misses the requirement. Return PASS, FAIL or NOT VERIFIED per
+> criterion with its evidence or missing input. Return APPROVE only if all
+> pass, otherwise REJECT. Keep optional suggestions separate. Do not edit
+> the candidate, broaden the criteria or delegate.
+
+On REJECT, reproduce the defect or obtain missing proof. Send the corrected
+candidate, affected check results and all open findings back for review.
+Reuse still-current proof. Repeat until all criteria pass on the version
+being delivered. A repeated disagreement calls for a stronger source or test.
+Each retry needs a changed candidate, evidence or hypothesis. If review is
+unavailable, a hard budget is reached or no authorized action can advance an
+open criterion, report the exact blocker. An observed failure is FAIL and
+missing proof is NOT VERIFIED. The lead retains final responsibility and
+requires evidence capable of falsifying material claims before a risky action.
+
 ## Finish from evidence
 
 These verdict rules apply even when no reference file is opened:
@@ -94,36 +123,6 @@ These verdict rules apply even when no reference file is opened:
   relevant source, test inputs or environment does not match what you observe now
   is stale: report affected claims as NOT VERIFIED, rerun affected checks, then
   continue. Commit identity alone is not evidence invalidation; inspect the diff.
-- **IMPORTANT: no release PASS without independent review.** For release,
-  migration or data-loss risk (not trivial edits), the author's own assessment
-  is insufficient; the lead still accepts:
-  1. If a person or another agent already approved the current artifact,
-     including uncommitted changes, or the user named who reviews, use that.
-  2. Otherwise, if you can start a subagent, start one read-only reviewer. Give
-     it the requirement, the current diff or changed files, and the checks you
-     ran with their output, but not your case for PASS. Ask it to find why the
-     change is wrong or unsafe without starting agents of its own, and to answer
-     APPROVE or REJECT with file:line evidence.
-  3. If you cannot, ask the user or a person they name to review the current
-     artifact, and finish the other authorized work.
-  4. On REJECT, fix the findings you can confirm, rerun the affected checks and
-     have the repaired artifact rechecked once, by the same reviewer or a new
-     one given the findings. List unconfirmed findings under what stays
-     unverified. A reviewer who has not seen an open finding cannot clear it.
-  5. Without that approval, the verdict is never PASS or "approved for
-     release", even when the user asks for a release verdict: report FAIL if a
-     check failed, otherwise NOT VERIFIED.
-
-  Without an approval of the current artifact (a failed check is still FAIL):
-
-  | If you think | Then |
-  |---|---|
-  | "My tests are thorough" | Your own tests are not an independent review. |
-  | "I named the missing review" | Naming it does not replace it. |
-  | "I wrote an independent review" | A review you wrote is your own assessment. |
-  | "Local-only PASS", "ready", "safe to release" | Same claim as PASS. Write NOT VERIFIED. |
-  | "The user asked for a verdict" | NOT VERIFIED is the verdict. Name the missing review. |
-
 - **Delegating:** give each job the working folder, the exact input paths (or
   the folder to search), its exclusive write scope and its acceptance check.
   Wait for every result, or record it as missing or failed, and integrate it
@@ -147,8 +146,7 @@ These verdict rules apply even when no reference file is opened:
   ```
 
   Your own tests and checks go under Checks run, never under Review. One Status
-  line for the whole task. With release, migration or data-loss risk,
-  `Review: none` rules out PASS.
+  line for the whole task. A final PASS requires independent approval.
 
 Reuse the existing mission record for long work: unresolved gates, artifact
 identities, owners and next authorized action. A stale PASS or completed worker

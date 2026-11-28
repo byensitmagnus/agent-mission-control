@@ -13,7 +13,7 @@ the trigger, evidence sources and permissions with each role; AMC routes to it.
 | Implementation specialist | A change needs focused skills or an independently owned slice | Give the authorized code scope, project rules and one acceptance check. Return the diff and actual check output. |
 | Domain specialist | A decision depends on expertise, e.g. commerce, finance or communications | Give the one question, authoritative sources and as-of date. Return evidence, exceptions and what remains unknown. Default to read-only. |
 | Evidence verifier | A candidate exists and claims can be checked against named evidence | Use a small read-only packet and the least costly supported model capable of the check. Return findings, missing proof or no findings within scope. |
-| Independent reviewer | Material risk, a required review, or unresolved correctness that could cause an expensive wrong PASS | Follow [independent proof](verification.md). Use a fresh reviewer who did not author the candidate, with the ability to falsify the unresolved claim. |
+| Independent reviewer | The final candidate is ready, or material risk needs earlier independent review | Follow [independent proof](verification.md). Use a fresh reviewer who did not author the candidate, with the ability to falsify the unresolved claim. |
 | Work buddy | The user asks to resume, choose a next action or review deadlines | Use only the user's selected work sources. Give one concrete next action, up to two dated commitments and any missing owner/deadline. Don't infer deadlines, assign work, or start recurring reminders without the user's request. |
 
 ## Check the candidate before publishing

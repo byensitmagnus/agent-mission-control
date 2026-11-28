@@ -18,7 +18,7 @@ receive unrelated history, but shared host instructions, available skills, and
 permissions can still apply. See the reusable [packet](../skills/agent-mission-control/templates/context-packet.md)
 and [routing rules](../skills/agent-mission-control/references/packets.md).
 
-Routing is dynamic. A task may gain an investigation, a candidate loop, a fresh
+Routing is dynamic. A task may gain an investigation, a candidate loop, an intermediate
 review, or a repair only when that work can answer a real question. The lead
 chooses from the same three routes: direct work, one specialist, or independent
 parallel jobs, then checks evaluator strength, error
@@ -69,10 +69,10 @@ before resuming. A summary cannot replace a file or revive stale test results.
 
 **Prompt:** “Change the typo in the Settings heading and check the page still builds.”
 
-**Route:** Lead edits the heading, runs the relevant check, and reports the result.
+**Route:** Lead edits the heading, runs the relevant check, and submits the result for final review.
 
-There are no children, plans, or reviews to coordinate. The observable delivery
-is the changed file and its build/check output.
+One read-only reviewer checks the heading and build output against the two
+requirements. On rejection the lead fixes the issue and requests review again.
 
 ## 2. A feature uses independent help
 
@@ -114,5 +114,5 @@ artifact, commands, results, blockers, and next action in an existing tracker or
 the workspace before trusting it. Its possible endings are `PASS`, `FAIL`,
 `BLOCKED`, and `NOT VERIFIED`. PASS is the lead's claim that every applicable
 gate has current evidence; inspect that evidence, especially the separate
-reviewer response for risky work. The complete control rules live in
+reviewer response for the delivered candidate. The complete control rules live in
 [SKILL.md](../skills/agent-mission-control/SKILL.md).

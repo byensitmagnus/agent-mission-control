@@ -64,7 +64,7 @@ Delegation is cheaper than doing the work on the lead only when saved lead
 tokens are worth more than worker time, review, retries and coordination. That
 usually needs a valuable bounded job, independent jobs for parallel fan-out, a
 small packet, a declared accept check before spawn, an artifact return the lead
-can judge without repeating the job, and review only when risk warrants it. It usually fails on unclear architecture,
+can judge without repeating the job, and one final review of the integrated result. It usually fails on unclear architecture,
 tightly coupled files, missing tests, shared mutable state, or overlapping
 scouts.
 
@@ -78,7 +78,7 @@ cost-justified specialist; it does not by itself cancel the handoff:
 3. Is the accept check declared before spawn?
 4. Will the lead receive paths, diff, result and evidence — not a transcript?
 5. Can the lead accept without redoing the work?
-6. Is review risk-based, not automatic?
+6. Can the final reviewer reuse the evidence for this slice?
 7. Are saved lead tokens likely worth more than worker, review, retry and
    coordination cost?
 
@@ -88,7 +88,7 @@ Ceilings, not targets:
 |---|---|
 | Concurrent workers | `min(host concurrency, remaining budget, independent ready jobs)` |
 | Retries | At most one cheaper retry of the same hypothesis with a tighter contract, then diagnose and escalate the slice or change hypothesis within budget |
-| Reviewer | Zero unless material risk or a changed acceptance rule; then one independent review unless the user authorized more |
+| Reviewer | One final reviewer at a time. Recheck a repaired candidate until the final acceptance criteria pass or a real blocker remains |
 
 Concurrency is a ceiling. Filling it is not a goal. A host profile
 ([quality / balanced / throughput](https://github.com/byensitmagnus/agent-mission-control/blob/main/examples/profiles.md)) may bias how eagerly
