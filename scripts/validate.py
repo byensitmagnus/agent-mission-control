@@ -16,7 +16,8 @@ NAME = "agent-mission-control"
 CONTEXT = ("Objective", "Reason for delegation", "Base commit or snapshot", "Writable owned scope", "Read inputs, paths and symbols", "Dependencies already satisfied", "Constraints and invariants", "Authorized actions", "Required deliverable", "Acceptance check")
 EVIDENCE = ("Verdict", "Artifact identity checked", "Claims", "Files and symbols inspected or changed", "Commands run and observed results", "Acceptance-check result", "Risks and uncertainties", "Blocking decision, if any")
 MISSION = ("Goal / Definition of Done", "Base and candidate", "Hard gates", "Authority", "Jobs", "Decisions and evidence", "Blockers", "Next action", "Last verified")
-AGENT_KEYS = {"name", "description", "developer_instructions", "model", "model_reasoning_effort", "sandbox_mode"}
+AGENT_KEYS = {"name", "description", "developer_instructions", "sandbox_mode"}
+MODEL_OPTIONS = {"model", "model_reasoning_effort"}
 STATUSES = {"PASS", "FAIL", "BLOCKED", "NOT VERIFIED"}
 JOB_LIFECYCLE = {"queued", "running", "completed", "superseded"}
 JOB_REQUIRED = {"yes", "no"}
@@ -158,27 +159,35 @@ def validate_codex(root: Path) -> None:
     names = set()
     for path in files:
         data = load_toml(path)
-        need(set(data) == AGENT_KEYS, f"{path}: expected exactly {sorted(AGENT_KEYS)}")
+        need(AGENT_KEYS <= data.keys() <= AGENT_KEYS | MODEL_OPTIONS, f"{path}: invalid role fields")
         need(all(isinstance(data[k], str) and data[k].strip() for k in AGENT_KEYS), f"{path}: fields must be non-empty strings")
         need(data["name"] not in names, f"{path}: duplicate agent name {data['name']}"); names.add(data["name"])
         need(data["name"] == path.stem, f"{path}: name must match filename")
-        require_model(data["model"], f"{path} model")
-        need(data["model_reasoning_effort"] in EFFORTS, f"{path}: bad reasoning effort")
+        if "model" in data:
+            require_model(data["model"], f"{path} model")
+        if "model_reasoning_effort" in data:
+            need(data["model_reasoning_effort"] in EFFORTS, f"{path}: bad reasoning effort")
         need(data["sandbox_mode"] in SANDBOXES, f"{path}: unknown sandbox mode")
         allowed = sandbox_for(data["name"])
         need(data["sandbox_mode"] in allowed, f"{path}: unsafe sandbox mode for role")
     if not config.is_file():
         return
     data = load_toml(config); agents = data.get("agents")
-    need(set(data) == {"model", "model_reasoning_effort", "agents"}, f"{config}: unsupported top-level key")
-    require_model(data["model"], f"{config} root model")
-    need(data["model_reasoning_effort"] in EFFORTS, f"{config}: root model must be supported with supported reasoning")
-    need(isinstance(agents, dict) and set(agents) == {"enabled", "max_concurrent_threads_per_session", "default_subagent_model", "default_subagent_reasoning_effort"}, f"{config}: unsupported [agents] key")
+    need({"agents"} <= data.keys() <= {"agents"} | MODEL_OPTIONS, f"{config}: unsupported top-level key")
+    if "model" in data:
+        require_model(data["model"], f"{config} root model")
+    if "model_reasoning_effort" in data:
+        need(data["model_reasoning_effort"] in EFFORTS, f"{config}: bad root reasoning effort")
+    required = {"enabled", "max_concurrent_threads_per_session"}
+    optional = {"default_subagent_model", "default_subagent_reasoning_effort"}
+    need(isinstance(agents, dict) and required <= agents.keys() <= required | optional, f"{config}: unsupported [agents] key")
     need(isinstance(agents.get("enabled"), bool), f"{config}: [agents].enabled must be boolean")
     threads = agents.get("max_concurrent_threads_per_session")
-    need(isinstance(threads, int) and 1 <= threads <= 32, f"{config}: max_concurrent_threads_per_session must be 1..32")
-    require_model(agents["default_subagent_model"], f"{config} default subagent model")
-    need(agents["default_subagent_reasoning_effort"] in EFFORTS, f"{config}: bad default subagent reasoning effort")
+    need(type(threads) is int and 1 <= threads <= 32, f"{config}: max_concurrent_threads_per_session must be 1..32")
+    if "default_subagent_model" in agents:
+        require_model(agents["default_subagent_model"], f"{config} default subagent model")
+    if "default_subagent_reasoning_effort" in agents:
+        need(agents["default_subagent_reasoning_effort"] in EFFORTS, f"{config}: bad default subagent reasoning effort")
 
 def srcset_urls(value: str):
     while value.strip(" ,"):
@@ -273,25 +282,55 @@ def parse_jobs(section: str, path: Path, allow_legacy_scope: bool = False) -> li
     need(any(job["Required"] == "yes" for job in jobs), f"{path}: at least one required job")
     return jobs
 
+FINAL_REVIEW_FIELDS = ("Reviewer", "Reviewed artifact", "Decision", "Evidence")
+
+def check_final_review(section: str, path: Path, overall: str, artifact: str, jobs: list[dict[str, str]]) -> None:
+    fields = {}
+    for line in section.splitlines():
+        key, delimiter, value = line.partition(":")
+        need(delimiter and key in FINAL_REVIEW_FIELDS and key not in fields and value.strip(),
+             f"{path}: malformed or duplicate final review field")
+        fields[key] = value.strip()
+    need(fields.keys() == set(FINAL_REVIEW_FIELDS), f"{path}: incomplete final review")
+    decision = fields["Decision"]
+    need(decision in {"APPROVE", "REJECT", "NOT VERIFIED"}, f"{path}: invalid review decision")
+    if overall == "PASS":
+        need(decision == "APPROVE", f"{path}: overall PASS requires independent approval")
+    if decision == "APPROVE":
+        need(fields["Reviewed artifact"] == artifact and not MISSING_VALUE.fullmatch(artifact),
+             f"{path}: approval must match the current artifact")
+        reviewer = fields["Reviewer"].casefold()
+        authors = {job["Agent"].casefold() for job in jobs
+                   if job["Lifecycle"] == "completed" and job["Writable owned scope"].casefold() != "none"}
+        need(reviewer not in authors | {"self", "lead", "root", "unassigned"} and not MISSING_VALUE.fullmatch(reviewer),
+             f"{path}: approval requires an independent named reviewer")
+        need(not MISSING_VALUE.fullmatch(fields["Evidence"]), f"{path}: approval requires a review evidence reference")
+
+
 def check_mission(
     text: str,
     path: Path,
     instance: bool = False,
-    allow_legacy_job_scope: bool = False,
+    allow_historical_schema: bool = False,
 ) -> None:
-    need(re.search(r"^schema_version:\s*1\s*$", text, re.M) is not None, f"{path}: schema_version must be 1")
-    status = re.search(r"^overall:\s*(.+?)\s*$", text, re.M)
-    need(status is not None and status.group(1) in STATUSES, f"{path}: invalid overall")
-    present = headings(text); positions = [present.index(x) if x in present else -1 for x in MISSION]
-    need(all(present.count(x) == 1 for x in MISSION), f"{path}: required headings must be unique")
+    versions = re.findall(r"^schema_version:[ \t]*(.*)$", text, re.M)
+    supported = ("1", "2") if allow_historical_schema else ("2",)
+    need(len(versions) == 1 and versions[0].strip() in supported, f"{path}: invalid schema_version")
+    legacy = versions[0].strip() == "1"
+    statuses = re.findall(r"^overall:[ \t]*(.*)$", text, re.M)
+    need(len(statuses) == 1 and statuses[0].strip() in STATUSES, f"{path}: invalid overall")
+    overall = statuses[0].strip()
+    required_sections = MISSION if legacy else (*MISSION[:6], "Final review", *MISSION[6:])
+    present = headings(text); positions = [present.index(x) if x in present else -1 for x in required_sections]
+    need(all(present.count(x) == 1 for x in required_sections), f"{path}: required headings must be unique")
     need(all(x >= 0 for x in positions) and positions == sorted(positions), f"{path}: missing or reordered headings")
     sections = {}
-    for heading in MISSION:
+    for heading in required_sections:
         match = re.search(rf"^## {re.escape(heading)}\s*$\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         need(match is not None and match.group(1).strip(), f"{path}: empty section {heading}")
         sections[heading] = match.group(1).strip()
-    artifact = re.search(r"^Current artifact:\s*(\S.*)$", sections["Base and candidate"], re.M)
-    need(artifact is not None and artifact.group(1).strip(), f"{path}: Current artifact identity required")
+    identities = re.findall(r"^Current artifact:[ \t]*(.*)$", sections["Base and candidate"], re.M)
+    need(len(identities) == 1 and identities[0].strip(), f"{path}: Current artifact identity required")
     hard_gates = re.search(r"^## Hard gates\s*$\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     need(hard_gates is not None, f"{path}: Hard gates table required")
     rows = [line for line in hard_gates.group(1).splitlines() if line.strip().startswith("|")][2:]
@@ -305,11 +344,11 @@ def check_mission(
         need(len(cells) >= 3 and cells[1] in STATUSES, f"{path}: invalid hard-gate status")
         need(bool(cells[0]) and bool(cells[2]), f"{path}: hard gates require name and evidence")
         gate_statuses.append(cells[1])
-    jobs = parse_jobs(sections["Jobs"], path, allow_legacy_scope=allow_legacy_job_scope)
-    ident = artifact.group(1).strip()
+    jobs = parse_jobs(sections["Jobs"], path, allow_legacy_scope=legacy)
+    ident = identities[0].strip()
     if instance:
         need(PLACEHOLDERS.search(text) is None, f"{path}: unresolved template placeholders")
-    if status.group(1) == "PASS":
+    if overall == "PASS":
         need(all(item == "PASS" for item in gate_statuses), f"{path}: overall PASS requires every hard gate PASS")
         need(
             len(ident) >= 16 and re.search(r"[A-Za-z]", ident) is not None and re.search(r"[0-9]", ident) is not None and re.match(r"\d{4}-\d{2}-\d{2}", ident) is None,
@@ -334,7 +373,9 @@ def check_mission(
                 need(job["Lifecycle"] == "completed" and job["Verdict"] == "PASS", f"{path}: overall PASS requires required jobs completed with PASS")
             if job["Lifecycle"] == "completed":
                 need(job["Verdict"] == "PASS", f"{path}: overall PASS forbids completed jobs with a negative verdict")
-    if status.group(1) == "BLOCKED":
+    if not legacy:
+        check_final_review(sections["Final review"], path, overall, ident, jobs)
+    if overall == "BLOCKED":
         need(not re.match(r"(?is)^none\b", sections["Blockers"]), f"{path}: overall BLOCKED requires a concrete blocker")
 
 def validate_mission(root: Path) -> None:
@@ -342,7 +383,7 @@ def validate_mission(root: Path) -> None:
     check_mission(read(path), path, instance=False)
     live = root / "MISSION.md"
     if live.is_file():
-        check_mission(read(live), live, instance=True, allow_legacy_job_scope=True)
+        check_mission(read(live), live, instance=True, allow_historical_schema=True)
     demo = root / "examples/packets/mission-view.populated.md"
     if demo.is_file():
         check_mission(read(demo), demo, instance=True)
@@ -398,9 +439,23 @@ def validate(root: Path) -> None:
             need(re.search(r"\b(?:TBD|TODO|FIXME)\b", read(path)) is None, f"{path}: unfinished placeholder")
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(); parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1]); args = parser.parse_args(argv)
-    try: validate(args.root)
-    except (OSError, ValueError) as exc: print(f"FAIL: {exc}", file=sys.stderr); return 1
-    print("PASS: package structural contracts are valid; this is not runtime or product PASS"); return 0
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--root", type=Path, help="validate an AMC checkout")
+    mode.add_argument("--mission", type=Path, help="validate a current schema-v2 mission record")
+    args = parser.parse_args(argv)
+    try:
+        if args.mission is not None:
+            check_mission(read(args.mission), args.mission, instance=True)
+            print("PASS: current mission record is structurally consistent. Inspect the referenced evidence.")
+        else:
+            validate(args.root or Path(__file__).resolve().parents[1])
+            print("PASS: package structural contracts are valid; this is not runtime or product PASS")
+    except (OSError, ValueError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
+    return 0
 
-if __name__ == "__main__": raise SystemExit(main())
+
+if __name__ == "__main__":
+    raise SystemExit(main())

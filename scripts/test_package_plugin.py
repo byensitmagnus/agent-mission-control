@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from package_plugin import COPY_DIRS, EXPECTED_ORIGIN, PLUGIN_NAME, SKILL_DIR, VERSION, package
+from package_plugin import COPY_DIRS, EXPECTED_ORIGIN, PLUGIN_NAME, SKILL_DIR, VERSION, _git_environment, package
 from validate import validate_links
 
 
@@ -43,9 +43,10 @@ def assert_skill_bytes(test: unittest.TestCase, source: Path, skill: Path) -> No
 
 
 def init_repo(path: Path, origin: str | None = None) -> None:
-    subprocess.run(("git", "init", "-q", str(path)), check=True)
+    environment = _git_environment()
+    subprocess.run(("git", "init", "-q", str(path)), check=True, env=environment)
     if origin is not None:
-        subprocess.run(("git", "-C", str(path), "remote", "add", "origin", origin), check=True)
+        subprocess.run(("git", "-C", str(path), "remote", "add", "origin", origin), check=True, env=environment)
 
 
 class PackagePluginTests(unittest.TestCase):
@@ -94,6 +95,7 @@ class PackagePluginTests(unittest.TestCase):
             )
             self.assertIn("smallest useful workflow", manifest["interface"]["defaultPrompt"][0])
             self.assertIn("verified evidence", manifest["interface"]["defaultPrompt"][0])
+            self.assertIn("independent review", manifest["interface"]["defaultPrompt"][0])
             self.assertIn("one workflow", manifest["interface"]["defaultPrompt"][0])
             self.assertNotIn("MISSION.md", {p.relative_to(destination / "skills" / PLUGIN_NAME).as_posix() for p in (destination / "skills" / PLUGIN_NAME).rglob("*") if p.is_file()})
 

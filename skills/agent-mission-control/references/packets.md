@@ -96,5 +96,4 @@ formatting. Reconcile expected against received results, inspect artifacts and
 execute acceptance checks.
 Route a finding to its responsible owner with a reproducible failure; integrate
 its repair after prerequisites, then refresh only affected evidence. Missing or
-failed workers stay visible. Independent review follows
-[verification](verification.md) when risk or acceptance warrants it.
+failed workers stay visible. The [final acceptance review](../SKILL.md#final-acceptance-review) applies to every final candidate.

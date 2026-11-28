@@ -87,7 +87,7 @@ This rule is local policy (**E**), forced by a real defect: FPS Booster's
 source cleanup check could pass while packaged `FPSBooster.ps1` still wiped
 shared temp trees. Microsoft Storage Sense (**C**) is the cleanup boundary:
 unused temporary files, not an immediate wipe of other apps' active temp data.
-The local check does not show that AMC or the app is release-ready.
+The local check covers this cleanup behavior.
 
 ## Complex slices
 
@@ -114,3 +114,18 @@ the existing budget. Continue independent authorized work. Stop the mission only
 at an applicable hard budget, a missing required input, or an unauthorized or external
 consequence; keep unresolved gates visible. Do not start a standing implement/review/test/lint
 pipeline, a second orchestrator, or a review by every available model.
+
+## Reporting
+
+For material risk, release or a requested audit trail, report the identified
+candidate and distinguish the checks run from the independent review received.
+
+```text
+Result: <concrete outcome>
+Changed files: <paths or none>
+Checks run: <command and observed result, including reused proof>
+Not verified: <missing criteria or none>
+Delegation: <jobs, or none and why>
+Review: <independent reviewer, candidate and decision, or missing>
+Status: <PASS, FAIL, BLOCKED or NOT VERIFIED>
+```

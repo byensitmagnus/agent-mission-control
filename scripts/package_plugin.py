@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 PLUGIN_NAME = "agent-mission-control"
-VERSION = "0.2.0-candidate.16"
+VERSION = "0.2.0-candidate.17"
 EXPECTED_ORIGIN = "https://github.com/byensitmagnus/agent-mission-control.git"
 SOURCE_ROOT = Path(os.path.abspath(__file__)).parent.parent
 # Runtime lives in its own folder so `npx skills add` copies only the skill.
@@ -35,7 +35,7 @@ PRODUCT_DESCRIPTION = (
 )
 DEFAULT_PROMPT = (
     "Use Agent Mission Control as one workflow for a bug, feature, resume, or investigation. "
-    "Choose the smallest useful workflow and finish with verified evidence. "
+    "Choose the smallest useful workflow and finish with verified evidence. Request independent review of the final candidate. "
     + ROUTE_DESCRIPTION
 )
 

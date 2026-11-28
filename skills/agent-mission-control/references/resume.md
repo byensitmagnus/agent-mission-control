@@ -1,10 +1,14 @@
 # Mission View schema and resume
 
-The [version 1 template](../templates/mission-view.md) is a plain Markdown
+The [version 2 template](../templates/mission-view.md) is a plain Markdown
 record, not a scheduler or dashboard. Its first two lines declare
-`schema_version: 1` and `overall: PASS|FAIL|BLOCKED|NOT VERIFIED`. The required
+`schema_version: 2` and `overall: PASS|FAIL|BLOCKED|NOT VERIFIED`. The required
 sections are Goal / Definition of Done, Base and candidate, Hard gates,
-Authority, Jobs, Decisions and evidence, Blockers, Next action, Last verified.
+Authority, Jobs, Decisions and evidence, Final review, Blockers, Next action, Last verified. For PASS, record the independent
+reviewer, exact current artifact, APPROVE decision and a reference to the
+per-criterion findings. Reopen that evidence before acting on a recorded PASS.
+Version 1 records remain readable as history. When resuming one for a new
+delivery, add Final review and switch to version 2 before accepting it.
 `Base and candidate` includes `Current artifact:`. Every gate has a status and
 evidence reference. Only the lead responsible for this mission updates its
 aggregate record. A delegated agent explicitly assigned a separate mission owns

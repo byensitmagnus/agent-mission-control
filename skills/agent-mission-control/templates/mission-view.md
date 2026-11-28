@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 overall: NOT VERIFIED
 
 # Mission View — blank template. Copy and fill. No live claims.
@@ -44,6 +44,13 @@ under Decisions and evidence.
 ## Decisions and evidence
 
 NOT VERIFIED. Copying this template makes no live claims.
+
+## Final review
+
+Reviewer: NOT VERIFIED
+Reviewed artifact: NOT VERIFIED
+Decision: NOT VERIFIED
+Evidence: NOT VERIFIED
 
 ## Blockers
 
