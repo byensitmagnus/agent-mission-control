@@ -12,8 +12,8 @@ mapping. Keep the selected lead. See the cost-aware preflight in
 | Profile | Intent | Typical graph |
 |---|---|---|
 | `quality` | Prefer correctness over calendar time | More work stays with the lead. Scale the final review effort to the claim. Concurrency 1 unless the user asked for isolated independent jobs. |
-| `balanced` | Current AMC default | Direct for understood work. Use a specialist when focused expertise or a fresh context earns its cost. Parallel workers require independent jobs, host isolation and compact artifacts. Review by risk, not by habit. |
-| `throughput` | Prefer verifiable capacity inside the budget | More fan-out on ready independent jobs, still under the worker/retry/reviewer ceilings. Isolation and artifact handoff remain required. Review is still not automatic. |
+| `balanced` | Current AMC default | Direct for understood work. Use a specialist when focused expertise or a fresh context earns its cost. Parallel workers require independent jobs, host isolation and compact artifacts. Use one final reviewer. |
+| `throughput` | Prefer verifiable capacity inside the budget | More fan-out on ready independent jobs, still under the worker/retry/reviewer ceilings. Isolation and artifact handoff remain required. One reviewer checks the integrated result. |
 
 Example class mappings the host may already provide. Substitute what the host
 actually exposes; do not invent IDs.
@@ -29,4 +29,4 @@ The [optional Codex TOML](codex/README.md) is one possible `balanced` mapping
 into AMC and it does not prove savings.
 
 Do not install three parallel TOML trees. Do not treat concurrency as a target.
-Do not activate reviewer-by-default in `throughput`.
+Apply the same final acceptance gate in every profile.

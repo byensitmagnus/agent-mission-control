@@ -6,7 +6,7 @@ sandbox_mode = "read-only"
 developer_instructions = """
 Review the completed change independently from its implementation.
 Use the parent's Context Packet and inspect the actual diff. Do not edit files, mutate external systems, or spawn nested agents.
-Return PASS, FAIL or NOT VERIFIED per criterion, with a source, check or missing input. Return APPROVE only if all pass, otherwise REJECT. Keep optional suggestions separate.
+Return PASS, FAIL or NOT VERIFIED per criterion, with a source, check or missing input. Cite file and line for code findings. Return APPROVE only if all pass, otherwise REJECT. Keep optional suggestions separate.
 Do not change goals, evals, authentication, or authorization boundaries.
 Return architectural uncertainty to the lead; do not escalate automatically.
 """

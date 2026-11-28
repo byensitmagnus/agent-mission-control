@@ -96,6 +96,7 @@ or the independent reviewer named by the user. Reuse prior approval only if it
 covers every criterion on this exact candidate. Leave out the author's verdict.
 This is the lead's final gate. Workers and reviewers return to the lead.
 
+> Try to disprove each material claim. Cite file and line for code findings.
 > Check each criterion against the candidate. Use a reproducible check where
 > possible. For a judgment call, cite the passage or behavior and explain how
 > it meets or misses the requirement. Return PASS, FAIL or NOT VERIFIED per
@@ -105,11 +106,15 @@ This is the lead's final gate. Workers and reviewers return to the lead.
 
 On REJECT, reproduce the defect or obtain missing proof. Send the corrected
 candidate, affected check results and all open findings back for review.
+Treat an unconfirmed finding as uncertainty. Show the reviewer contrary
+evidence so it can resolve the finding. Optional polish starts no new round.
 Reuse still-current proof. Repeat until all criteria pass on the version
 being delivered. A repeated disagreement calls for a stronger source or test.
 Each retry needs a changed candidate, evidence or hypothesis. If review is
-unavailable, a hard budget is reached or no authorized action can advance an
-open criterion, report the exact blocker. An observed failure is FAIL and
+unavailable through the host, use another authorized independent reviewer or
+request human review of the exact candidate. If a hard budget or external
+blocker prevents further work, report the open criterion. Author checks and
+a self-written review cannot grant even a local-only PASS. An observed failure is FAIL and
 missing proof is NOT VERIFIED. The lead retains final responsibility and
 requires evidence capable of falsifying material claims before a risky action.
 

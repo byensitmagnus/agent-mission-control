@@ -92,8 +92,8 @@ The local check does not show that AMC or the app is release-ready.
 ## Complex slices
 
 Load when remaining subtasks cannot be predicted up front, or a wrong PASS is
-expensive. An understood sequential edit stays with the lead and does not use
-this section.
+expensive. For an understood sequential edit, use the ordinary final review in
+[AMC](../SKILL.md#final-acceptance-review).
 
 The author's own assessment is insufficient. Fresh independent review must try
 to falsify the risky claim. The lead remains the final acceptor after resolving
