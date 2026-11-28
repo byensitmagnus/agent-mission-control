@@ -2,6 +2,17 @@
   "skill_commit": "c13bd4b09b445029e1b82d0ed6cefca3c3884f04",
   "protocol_commit": "c9a67862fe4c9231410d3cb0565d67b8215b672e",
   "runner_commit": "0257b8ab45a2c3552d463ad8714a39fb52e475b7",
+  "frozen_sha256": {
+    "PROTOCOL.md": "72188738f774ed41cea426c6da0c81d7394ff2951cc720a9f839c89bfb59f5e5",
+    "score.py": "47468f94016726703dd2e2f8ecb7eca9e930a6eecc54f1e6e2f662e390ddc7e6",
+    "run_cell.py": "7c9374766c48057b7623bb7e0fd78b4390f247bcdfad48d71cb3273386fae4a7",
+    "cases/delivery/task.md": "ac6962778c84be0bf14c1849961194ef77067554eb5c484feb1ee9ef86d0a103",
+    "cases/delivery/solution.py": "446cd9ea9bc6fdcad2d40330b4b79449f50479c23c3a48e3710c350d3a4cf018",
+    "cases/slots/task.md": "51d388fe9a155fa6ca3290ff8f57e91502ad8e3f52c98593b3df3208e7c9d1a1",
+    "cases/slots/solution.py": "e1cb84fcfcc794ded4918b0b3cd45c7415db54f300b27673823a370e444e16c1",
+    "cases/margin/task.md": "32753f607bc4c70cba7df3dfa62144caee43dba84722a8952e27f8541562ebe3",
+    "cases/margin/solution.py": "6b968b6a57ef9413837c9769ce83aa2ec936c968192cc77b7a21cf8476db3211"
+  },
   "runs": [
     {
       "host": "luna",

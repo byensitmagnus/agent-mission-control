@@ -30,7 +30,7 @@ We ran three small repairs from real work patterns on two models. Each model rec
 | Luna · high | 3/3 | 3/3 |
 | Haiku | 3/3 | 3/3 |
 
-All six pairs passed with either method. AMC added an independent review on every task and took longer in total on each model. [Read the paired results, inspect the submissions and replay the scores.](evals/paired-2026-11/README.md)
+Both methods reached the maximum score in all six pairs. We observed no improvement in code correctness on these tasks. Every AMC run included a separate review and took longer than its ordinary counterpart. Two Haiku reviewers approved from reading the code alone. [Read the paired results, inspect the submissions and replay the scores.](evals/paired-2026-11/README.md)
 
 ## How it works
 

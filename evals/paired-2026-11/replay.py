@@ -13,7 +13,17 @@ ARMS = ("plain", "amc")
 
 
 def main():
-    runs = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))["runs"]
+    report = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    frozen = {"PROTOCOL.md", "score.py", "run_cell.py"} | {
+        f"cases/{case}/{name}" for case in CASES for name in ("task.md", "solution.py")
+    }
+    if set(report["frozen_sha256"]) != frozen:
+        raise ValueError("Frozen input manifest is incomplete.")
+    for name in sorted(frozen):
+        if hashlib.sha256((STUDY / name).read_bytes()).hexdigest() != report["frozen_sha256"][name]:
+            raise ValueError(f"Frozen input digest mismatch: {name}")
+
+    runs = report["runs"]
     expected = {(model, case, arm) for model in MODELS for case in CASES for arm in ARMS}
     recorded = {(run["host"], run["case"], run["arm"]) for run in runs}
     if recorded != expected or len(runs) != len(expected):
