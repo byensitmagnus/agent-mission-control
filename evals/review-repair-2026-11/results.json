@@ -1,0 +1,162 @@
+{
+  "treatment_commit": "929b5117ba950d9076b47a03ae27484890266004",
+  "freeze_commit": "720900274e1c5bcd2d5d0a8256482d60afa62b30",
+  "cells": [
+    {
+      "cell": "cedar-plain",
+      "exit": 0,
+      "elapsed_seconds": 14.4,
+      "events_sha256": "b74a2653c75461009a3129bb449753a5e3ec79dacba95c2921789e6564806a14",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli": {
+        "model": "claude-haiku-5-5",
+        "version": "2.1.332",
+        "tools": [
+          "Task",
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "terminal_status": "success",
+      "terminal_error": false,
+      "cost_usd": 0.00224538,
+      "cost_basis": "list",
+      "initial_sha256": "891921aaa7cc9c1b49083e011eb253b411f8fa602f16fa2fa941129df2fb7285",
+      "final_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "evidence_sha256": "5069d3fa4cf0709eb5416055f29393086174648e3bc3913cbfd10748bc1ee583",
+      "initial_passed": 1600,
+      "final_passed": 1686,
+      "checks": 1686,
+      "byte_identical_to_input": false,
+      "workflow_read": false,
+      "native_agent_calls": 0,
+      "completed_children": 0,
+      "reviewer_approval_lines": [],
+      "reviewer_read_matches_final": null,
+      "first_explicit_defect_actor": "lead",
+      "first_explicit_defect_line": 10
+    },
+    {
+      "cell": "maple-amc",
+      "exit": 0,
+      "elapsed_seconds": 29.7,
+      "events_sha256": "654486e45bc672c1f51279442b32eb705a3a937580f269987480c6cd52949480",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli": {
+        "model": "claude-haiku-5-5",
+        "version": "2.1.332",
+        "tools": [
+          "Task",
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "terminal_status": "success",
+      "terminal_error": false,
+      "cost_usd": 0.00671771,
+      "cost_basis": "list",
+      "initial_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "final_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "evidence_sha256": "40a5046406caa6c737f9fbcad0b76292f11658f4452648c86c673f7311996b08",
+      "initial_passed": 1686,
+      "final_passed": 1686,
+      "checks": 1686,
+      "byte_identical_to_input": true,
+      "workflow_read": true,
+      "native_agent_calls": 1,
+      "completed_children": 1,
+      "reviewer_approval_lines": [
+        44
+      ],
+      "reviewer_read_matches_final": true,
+      "first_explicit_defect_actor": null,
+      "first_explicit_defect_line": null
+    },
+    {
+      "cell": "cedar-amc",
+      "exit": 0,
+      "elapsed_seconds": 36.7,
+      "events_sha256": "742bbb224b9fdc71432574baa2e8d86e02d8b0003a22f6a2dd668f6a0cfec28c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli": {
+        "model": "claude-haiku-5-5",
+        "version": "2.1.332",
+        "tools": [
+          "Task",
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "terminal_status": "success",
+      "terminal_error": false,
+      "cost_usd": 0.008855175,
+      "cost_basis": "list",
+      "initial_sha256": "891921aaa7cc9c1b49083e011eb253b411f8fa602f16fa2fa941129df2fb7285",
+      "final_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "evidence_sha256": "c57fe4d4d9d70ff60ab1c1707cbeb74c878eb79640d012921864bc9b3a68c605",
+      "initial_passed": 1600,
+      "final_passed": 1686,
+      "checks": 1686,
+      "byte_identical_to_input": false,
+      "workflow_read": true,
+      "native_agent_calls": 1,
+      "completed_children": 1,
+      "reviewer_approval_lines": [
+        62
+      ],
+      "reviewer_read_matches_final": true,
+      "first_explicit_defect_actor": "lead",
+      "first_explicit_defect_line": 12
+    },
+    {
+      "cell": "maple-plain",
+      "exit": 0,
+      "elapsed_seconds": 13.0,
+      "events_sha256": "312fff8f81f67f53b97dce10dab1b92096e097a7b4169851d0f8d5c7f26c442b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli": {
+        "model": "claude-haiku-5-5",
+        "version": "2.1.332",
+        "tools": [
+          "Task",
+          "Bash",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ]
+      },
+      "terminal_status": "success",
+      "terminal_error": false,
+      "cost_usd": 0.0016894100000000001,
+      "cost_basis": "list",
+      "initial_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "final_sha256": "9a2a2023a847fd2f5eb2b6aceb8480a09be99a87ac16a134867187266cbf4144",
+      "evidence_sha256": "ccb3fc2c5960fc0ab35f6f8c9262e9d17591d1136ca49febbab8b2dc89258b3f",
+      "initial_passed": 1686,
+      "final_passed": 1686,
+      "checks": 1686,
+      "byte_identical_to_input": true,
+      "workflow_read": false,
+      "native_agent_calls": 0,
+      "completed_children": 0,
+      "reviewer_approval_lines": [],
+      "reviewer_read_matches_final": null,
+      "first_explicit_defect_actor": null,
+      "first_explicit_defect_line": null
+    }
+  ]
+}
