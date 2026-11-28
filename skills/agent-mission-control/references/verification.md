@@ -41,8 +41,7 @@ and raw results; ask whether incomplete or contradictory evidence can still pass
 Keep this review as an unresolved job in the existing mission. The lead handles
 findings, repair and affected verification before accepting the result. Passing
 the author's tests does not replace this review. If independence is unavailable,
-name the missing review and finish other authorized work. Ordinary text edits
-and test maintenance that do not change acceptance meaning need no extra role.
+name the missing review and finish other authorized work. For an ordinary edit, the final reviewer can use the changed passage and a focused check.
 
 Capture the actual baseline data and relevant rendered or executable behavior.
 For migrations, use disposable copies first. Compare IDs, counts and complete
@@ -60,7 +59,7 @@ it. Give the reviewer requirements, current diff/artifacts, relevant callers,
 executed evidence and specific risks, without the implementer's argument for PASS.
 Ask it to falsify completion and return reproducible findings. Start with the
 least costly capable reviewer; escalate unresolved high-value uncertainty using
-[capability routing](packets.md). A trivial edit needs no review team. Reuse review
+[capability routing](packets.md). One final reviewer suffices for a trivial edit. Reuse review
 when it covers the gates and current candidate; collect only missing proof.
 A verifier executes the required checks against the identified candidate;
 reviewer agreement is not runtime evidence. Fresh history reduces inherited
@@ -93,8 +92,8 @@ The local check does not show that AMC or the app is release-ready.
 ## Complex slices
 
 Load when remaining subtasks cannot be predicted up front, or a wrong PASS is
-expensive. An understood sequential edit stays with the lead and does not use
-this section.
+expensive. For an understood sequential edit, use the ordinary final review in
+[AMC](../SKILL.md#final-acceptance-review).
 
 The author's own assessment is insufficient. Fresh independent review must try
 to falsify the risky claim. The lead remains the final acceptor after resolving
