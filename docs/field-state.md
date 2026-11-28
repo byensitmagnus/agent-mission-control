@@ -8,6 +8,12 @@ desktop OS.
 This file classifies sources, compares mechanisms (not brands), and records
 what AMC takes. It does not prove that AMC improves quality, price or speed.
 
+## Candidate.18 design, 2026-11-28
+
+A serial patch stays with one implementer. Context Diamond fans out independent questions and joins their named evidence before integration. An executable scorer tests the actual artifact; a model verdict records what the reviewer observed. These choices follow the simple workflow patterns in [Building effective agents](https://www.anthropic.com/research/building-effective-agents) and the separation of outcomes and transcripts in [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).
+
+The NVIDIA AVO paper (v2, November 24) uses coding agents, execution feedback and candidate lineage in kernel optimization. AMC borrows that mechanism for explicitly measurable work. Its correctness gate, noise threshold and tie rule are local policy. [AVO paper](https://arxiv.org/abs/2603.24517v2) · [AMC selection rules](../skills/agent-mission-control/references/optimization.md)
+
 ## Final review policy, 2026-11-28
 
 Default independent review of each completed task is an AMC product decision

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "agent-mission-control",
-      "description": "Use a lead agent for coding, investigation and resume. Check observed outcomes and get independent review of the final candidate.",
+      "description": "Coding agent skill with independent code review, Context Diamond for parallel subagents and AVO-style optimization against fixed tests.",
       "version": "0.2.0-candidate.18",
       "source": "./",
       "author": {

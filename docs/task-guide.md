@@ -29,7 +29,7 @@ Stop before push, deployment or other external changes.
 
 **Inspect the delivery:** the original failure is addressed, nearby behavior is
 preserved and the reported check actually covers the bug. A green unrelated
-suite is insufficient. A small fix may need only the lead.
+suite is insufficient. On a small fix, the lead implements it directly and sends the final artifact and check output to one independent reviewer.
 
 Filled shape. Replace the paths with yours. This is a prompt pattern, not a measured run:
 
@@ -41,7 +41,7 @@ Acceptance: a legitimate 0 exports as 0. An absent value still exports as blank.
 Preserve: every other export column.
 Input: current src/export.py and tests/test_export.py. Do not invent a second package.
 
-Stay on this lead unless a check needs a fact you do not have.
+Keep implementation with the lead. Give one independent reviewer the final diff, criteria and check output.
 Repair the smallest cause and run the project's existing export check.
 Show the files changed, the command and result, and what you did not run.
 Stop before push.

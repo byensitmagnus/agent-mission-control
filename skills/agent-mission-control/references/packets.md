@@ -71,7 +71,9 @@ independence that cannot be provided.
 ## Context Diamond handoff and integration
 
 One lead fans out ready jobs and joins their results at the first real
-dependency. For example, two read-only workers can independently inspect a
+dependency. Use at most three active workers, including reviewers, or the
+host's lower limit. Return newly discovered work to the lead for routing.
+For example, two read-only workers can independently inspect a
 format contract and a boundary case. The implementer needs both findings.
 Give each job an ID. At fan-in, match each ID to its source, finding and
 check; a second reply from one worker cannot fill a missing job.

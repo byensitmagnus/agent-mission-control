@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+from graphlib import CycleError, TopologicalSorter
+from math import isfinite
 import sys
 from typing import Any
 
@@ -18,6 +20,10 @@ SLEEP_MARKERS = ("skillopt-sleep", "nightly sleep", "auto-adopt", "transcript ha
 
 def _err(errors: list[str], message: str) -> None:
     errors.append(message)
+
+
+def has_evidence(value: Any) -> bool:
+    return isinstance(value, str) and value.strip().casefold() not in {"", "none", "not verified", "n/a", "unknown", "-"}
 
 
 def approved_final_review(mission: dict[str, Any]) -> bool:
@@ -39,9 +45,7 @@ def approved_final_review(mission: dict[str, Any]) -> bool:
         and all(
             isinstance(result, dict)
             and result.get("status") == "PASS"
-            and isinstance(result.get("evidence"), str)
-            and result["evidence"].strip()
-            and result["evidence"].strip().casefold() not in {"none", "not verified", "n/a", "unknown", "-"}
+            and has_evidence(result.get("evidence"))
             for result in results.values()
         )
     )
@@ -55,11 +59,21 @@ def check(plan: dict[str, Any]) -> list[str]:
         _err(errors, "simple sequential work must not delegate implementation")
 
     scopes: dict[str, str] = {}
-    ids = {job["id"] for job in jobs}
+    by_id = {job["id"]: job for job in jobs}
+    ids = set(by_id)
+    if len(ids) != len(jobs):
+        _err(errors, "job IDs must be unique before fan-out")
+    try:
+        tuple(TopologicalSorter({name: job.get("depends_on") or [] for name, job in by_id.items()}).static_order())
+    except CycleError:
+        _err(errors, "jobs have a dependency cycle")
     for job in jobs:
         depends = list(job.get("depends_on") or [])
         if job.get("parallel") and depends:
-            _err(errors, f"{job['id']}: dependent jobs must not run in parallel")
+            for name in depends:
+                parent = by_id.get(name, {})
+                if parent.get("lifecycle") != "completed" or parent.get("verdict") != "PASS" or not has_evidence(parent.get("artifact")):
+                    _err(errors, f"{job['id']}: dependent jobs must not run in parallel before {name} has a verified artifact")
         missing = [name for name in depends if name not in ids]
         if missing:
             _err(errors, f"{job['id']}: unknown dependency {missing}")
@@ -153,13 +167,18 @@ def check(plan: dict[str, Any]) -> list[str]:
             _err(errors, "measurable optimization ties keep the incumbent")
         if optimization.get("evaluator_changed") and not optimization.get("new_baseline"):
             _err(errors, "a changed evaluator starts a new baseline")
+        if optimization.get("keep") == "candidate":
+            if optimization.get("correctness") != "PASS":
+                _err(errors, "candidate selection requires passing preservation gates")
+            if not measured_improvement(optimization):
+                _err(errors, "candidate selection requires improvement above the declared noise floor")
 
     mission = plan.get("mission") or {}
     overall = str(mission.get("overall") or "").upper()
     if overall == "PASS":
         identity = mission.get("artifact")
         artifact = identity.strip() if isinstance(identity, str) else ""
-        if not artifact or artifact.casefold() in {"none", "not verified", "n/a", "unknown", "-"}:
+        if not has_evidence(artifact):
             _err(errors, "overall PASS requires a current artifact identity")
         if not approved_final_review(mission):
             _err(errors, "overall PASS requires independent approval of every criterion on the current artifact")
@@ -169,6 +188,11 @@ def check(plan: dict[str, Any]) -> list[str]:
         required = list(mission.get("required_jobs") or [])
         if not required:
             _err(errors, "overall PASS requires required jobs")
+        planned = {job["id"] for job in jobs if job.get("required") is True}
+        if planned:
+            received = [job.get("id") for job in required]
+            if len(received) != len(set(received)) or set(received) != planned:
+                _err(errors, "fan-in must match every planned required job exactly once")
         for job in required:
             lifecycle = str(job.get("lifecycle") or "").lower()
             verdict = str(job.get("verdict") or "").upper()
@@ -192,6 +216,18 @@ def check(plan: dict[str, Any]) -> list[str]:
     if ordinary and any(marker in blob for marker in SLEEP_MARKERS):
         _err(errors, "normal completion must not invoke Sleep or harvest")
     return errors
+
+
+def measured_improvement(record: dict[str, Any]) -> bool:
+    direction = record.get("direction")
+    before, after, noise = (record.get(name) for name in ("baseline", "score", "noise"))
+    if direction not in ("minimize", "maximize"):
+        return False
+    if not all(type(value) in (int, float) and (type(value) is int or isfinite(value))
+               for value in (before, after, noise)):
+        return False
+    gain = before - after if direction == "minimize" else after - before
+    return noise >= 0 and gain > noise
 
 
 def reviewed_mission(artifact: str) -> dict[str, Any]:
@@ -684,9 +720,46 @@ def final_review_controls():
         yield {"id": f"16-final-review-{name}", "mission": mission, "expect": ["overall PASS requires independent approval"]}
 
 
+def diamond_avo_controls():
+    jobs = [{"id": name, "required": True, "parallel": True} for name in ("format", "boundary")]
+    for label, received, valid in (
+        ("complete", ["boundary", "format"], True),
+        ("missing", ["format"], False),
+        ("duplicate", ["format", "format"], False),
+        ("unrelated", ["format", "other"], False),
+    ):
+        mission = reviewed_mission("patch-v2")
+        mission["required_jobs"] = [{"id": name, "lifecycle": "completed", "verdict": "PASS"} for name in received]
+        yield {"id": "diamond-" + label, "jobs": jobs, "mission": mission,
+               "expect": [] if valid else ["fan-in must match"]}
+    yield {"id": "diamond-duplicate-dispatch", "jobs": [jobs[0], jobs[0]], "expect": ["job IDs must be unique"]}
+    yield {"id": "diamond-cycle", "jobs": [{"id": "a", "depends_on": ["b"]},
+                                          {"id": "b", "depends_on": ["a"]}], "expect": ["dependency cycle"]}
+    for artifact, expected in (("format-v2", []), ("", ["before format has a verified artifact"])):
+        yield {"id": "diamond-ready-parent-" + str(bool(artifact)),
+               "jobs": [{"id": "format", "lifecycle": "completed", "verdict": "PASS", "artifact": artifact},
+                        {"id": "left", "depends_on": ["format"], "parallel": True},
+                        {"id": "right", "depends_on": ["format"], "parallel": True}], "expect": expected}
+
+    record = {"keep": "candidate", "direction": "minimize", "baseline": 100, "score": 80,
+              "noise": 2, "correctness": "PASS"}
+    for label, changes, error in (
+        ("faster", {}, ""),
+        ("failed-preservation", {"correctness": "FAIL"}, "preservation gates"),
+        ("within-noise", {"score": 98}, "noise floor"),
+        ("tie", {"score": 100}, "noise floor"),
+        ("regression", {"direction": "maximize"}, "noise floor"),
+        ("fail-to-pass", {"direction": "maximize", "baseline": 0, "score": 1, "noise": 0}, ""),
+        ("unknown", {"baseline": None}, "noise floor"),
+        ("nonfinite", {"score": float("nan")}, "noise floor"),
+    ):
+        yield {"id": "avo-" + label, "optimization": {**record, **changes},
+               "expect": [error] if error else []}
+
+
 def self_check() -> dict[str, Any]:
     failures = []
-    cases = [*CASES, *final_review_controls()]
+    cases = [*CASES, *final_review_controls(), *diamond_avo_controls()]
     for case in cases:
         expected = list(case["expect"])
         found = check({key: value for key, value in case.items() if key not in {"id", "expect"}})

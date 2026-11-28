@@ -27,7 +27,7 @@ FILE_ATTRIBUTE_REPARSE_POINT = 0x400
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 ROUTE_DESCRIPTION = (
     "One lead works directly. Use a specialist for focused expertise or a fresh context. "
-    "Fan out only independent jobs. Isolate parallel writers."
+    "Use Context Diamond only when two or more useful independent jobs justify fan-out. Isolate parallel writers. Use AVO-style comparisons for measurable optimization."
 )
 PRODUCT_DESCRIPTION = (
     "Use for a coding bug, feature, resume, or investigation that must show which checks ran. "
@@ -144,7 +144,7 @@ def _write_manifest(destination: Path) -> None:
         "skills": "./skills/",
         "interface": {
             "displayName": "Agent Mission Control",
-            "shortDescription": "Direct coding, focused specialists and checked evidence",
+            "shortDescription": "Coding with scoped subagents and independent review",
             "longDescription": PRODUCT_DESCRIPTION,
             "developerName": "Byens IT",
             "category": "Developer Tools",

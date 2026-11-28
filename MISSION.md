@@ -3,6 +3,8 @@ overall: PASS
 
 # Daily-use readiness (closed 2026-09-24, candidate.11)
 
+This historical PASS covers candidate.11. [Current source and evidence](docs/evidence.md) tracks later candidates.
+
 ## Goal / Definition of Done
 
 Deliver the practical exit gate in [.claude/GOAL.md](.claude/GOAL.md): an

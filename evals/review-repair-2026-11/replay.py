@@ -59,6 +59,9 @@ def main():
             require_equal(f"{slug} {name} total", cell["checks"], scored["total"])
         print(f"{slug}: {cell['initial_passed']}/{cell['checks']} -> "
               f"{cell['final_passed']}/{cell['checks']}; unchanged={cell['byte_identical_to_input']}")
+    control = (ROOT / "submissions" / "maple-plain.py").read_bytes()
+    for arm in ("plain", "amc"):
+        require_equal(f"cedar-{arm} bytes match correct control", control, (ROOT / "submissions" / f"cedar-{arm}.py").read_bytes())
     print("Verified frozen inputs, public evidence digests and all four archived programs.")
 
 

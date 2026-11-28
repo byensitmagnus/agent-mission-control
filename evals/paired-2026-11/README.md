@@ -22,7 +22,11 @@ On the primary outcome, both arms passed in **6** pairs, AMC alone in **0**, the
 | Luna · high | 322.4 s | 645.4 s | 2.00× |
 | Haiku | 82.5 s | 193.4 s | 2.34× |
 
-Wall time comes from the host launcher. Billing and token costs were outside the experiment.
+Wall time comes from the host launcher. The [chart source](plot.py) reads the published run records. Regenerate it with `python evals/paired-2026-11/plot.py` in an environment with Matplotlib.
+
+### Haiku cost estimates
+
+After the study, we extracted `total_cost_usd` once from the final top-level Claude Code result for each session. Across the same three passing tasks, the CLI estimated **$0.01524 ordinary** and **$0.04147 with AMC** (about $0.00508 and $0.01382 per solved task). Repeated terminal records were counted once. This is host-reported usage pricing. Actual subscription charges and completeness of child accounting were not independently verified. Luna supplied no comparable dollar receipt. The primary scores and frozen evaluator are unchanged. [Per-run estimates](results.json)
 
 ## What happened during review
 

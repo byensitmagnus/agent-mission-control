@@ -4,6 +4,13 @@ AMC aims to make useful work easier to finish and verify. The records below show
 what has actually been checked. They do not establish that AMC generally beats
 another orchestration tool or an assistant working directly.
 
+## Measured exercises
+
+| Question | Observation | Replay |
+|---|---|---|
+| Can candidate.18 coordinate independent investigations and test an optimization? | Two Haiku jobs overlapped. A faster alternative changed behavior. The lead kept the incumbent. The original scorer and subsequent preservation probes disagree. | [Lookup selection](../evals/diamond-avo-2026-11/README.md) |
+| Does candidate.17 repair a known defect and preserve an already correct implementation? | Both ordinary and AMC Haiku runs passed 1,686 frozen examples per submission. AMC added a separate code review on both tasks; the defect reviewer had prior diagnostic context. | [Cooldown repair and control](../evals/review-repair-2026-11/README.md) |
+
 ## Paired coding replays
 
 The [November comparison](../evals/paired-2026-11/README.md) runs the same
@@ -14,7 +21,8 @@ frozen before the runs. Each final submission can be scored locally.
 
 | Version | Available as | What this means |
 |---|---|---|
-| **0.2.0-candidate.17** | Current source candidate. | Shorter core instructions, explicit final-review evidence in new mission records and a host-selected model in the optional Codex profile. |
+| **0.2.0-candidate.18** | Current source candidate. | Context Diamond joins named worker results, AVO-style selection preserves correctness, and async review waits on the existing worker. [Candidate.18 exercise](../evals/diamond-avo-2026-11/README.md). |
+| **0.2.0-candidate.17** | Paired study version. | Shorter core instructions, explicit final-review evidence in new mission records and a host-selected model in the optional Codex profile. |
 | **v0.2.0-candidate.4** | [Earlier release](https://github.com/byensitmagnus/agent-mission-control/releases/tag/v0.2.0-candidate.4), with skill/plugin ZIPs and checksums. | Historical first-use evidence concerns this prerelease. |
 | **0.2.0-candidate.7** | Retained local experiment and runtime snapshot; no published release ZIP. | It adds verification guidance with a bounded review-ownership experiment. |
 | **v0.2.0-candidate.8** | [Tagged ZIP](https://github.com/byensitmagnus/agent-mission-control/releases/tag/v0.2.0-candidate.8), with skill/plugin checksums. | Older runtime. Tagged source added five-host installation/checking/updating. [Engineering evidence](engineering-candidate.8.md). |
